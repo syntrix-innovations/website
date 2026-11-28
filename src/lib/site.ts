@@ -302,7 +302,7 @@ export const interestAreas = [
 
 export const products: {
   slug: string; icon: IconName; name: string; tagline: string; text: string; href: string;
-  image: string; highlights: string[];
+  image?: string; highlights: string[];
 }[] = [
   {
     slug: "aquanex",
@@ -313,6 +313,15 @@ export const products: {
     href: "/products/aquanex",
     image: "/images/platform-overview.jpg",
     highlights: ["Remote water-level monitoring", "Distributed field units", "Centralized master unit", "Alerts & cloud data"],
+  },
+  {
+    slug: "grownex",
+    icon: "plant",
+    name: "GrowNex",
+    tagline: "Intelligent Greenhouse Automation",
+    text: "A modular greenhouse controller that watches the climate, soil and water, and runs fans, vents, misting and irrigation for you.",
+    href: "/products/grownex",
+    highlights: ["Climate, soil & water sensing", "Mist & valve control", "Modular: add what you need", "Rules, schedules & alerts"],
   },
 ];
 

@@ -185,6 +185,50 @@ body {
     27%, 100% { border-color: var(--color-line); box-shadow: none; }
   }
 
+  /* GrowNex greenhouse scenes */
+  .gh-spin {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gh-spin 0.9s linear infinite;
+  }
+  .gh-slow {
+    animation-duration: 40s;
+  }
+  @keyframes gh-spin {
+    to { transform: rotate(360deg); }
+  }
+  .gh-blink {
+    animation: gh-blink 1.6s ease-in-out infinite;
+  }
+  @keyframes gh-blink {
+    50% { opacity: 0.3; }
+  }
+  .gh-mist {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: gh-mist 2.4s ease-out infinite both;
+  }
+  @keyframes gh-mist {
+    0% { opacity: 0; transform: translate(0, 0) scale(0.5); }
+    15% { opacity: 0.85; }
+    100% { opacity: 0; transform: translate(var(--dx, 0px), 58px) scale(3); }
+  }
+  .gh-haze {
+    animation: gh-haze 3.5s ease-in-out infinite alternate;
+  }
+  @keyframes gh-haze {
+    from { opacity: 0.1; }
+    to { opacity: 0.38; }
+  }
+  .gh-drop {
+    animation: gh-drop 1.4s ease-in infinite both;
+  }
+  @keyframes gh-drop {
+    0% { opacity: 0; transform: translateY(-10px); }
+    25% { opacity: 1; }
+    100% { opacity: 0; transform: translateY(6px); }
+  }
+
   /* Scroll reveal: native scroll-driven animation, no JS. Browsers without it just show the content. */
   @supports (animation-timeline: view()) {
     .reveal {
@@ -197,6 +241,10 @@ body {
     }
   }
 }
+
+/* Static fallbacks for the greenhouse: mist and drips stay visible but still. */
+.gh-haze { opacity: 0.2; }
+.gh-mist { opacity: 0.6; }
 
 @media (prefers-reduced-motion: reduce) {
   .pulse,

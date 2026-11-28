@@ -139,8 +139,9 @@ export function Footer() {
     <footer className="border-t border-white/10 bg-navy-900 text-white/60">
       <Container className="grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1.2fr_0.8fr]">
         <div>
-          <Image src="/logo/syntrix-logo-dark.svg" alt="SYNTRIX" width={1600} height={280} className="h-9 w-auto" />
-          <p className="mt-5 font-medium text-gold">{TAGLINE}</p>
+          {/* The SVG has empty space left (~8px) and below (~12px) the mark at this size; pull the tagline in tight. */}
+          <Image src="/logo/syntrix-logo-dark.svg" alt="SYNTRIX" width={1600} height={280} className="-ml-2 h-9 w-auto" />
+          <p className="mt-0.5 text-xs font-medium tracking-wide text-gold">{TAGLINE}</p>
           <p className="mt-3 max-w-xs text-sm leading-relaxed">Engineering ideas into intelligent products, connected technologies and practical digital solutions.</p>
           <div className="mt-6 space-y-2 text-sm">
             <p className="flex items-center gap-2"><Icon name="pin" className="h-4 w-4 text-gold" />{CONTACT.location}</p>

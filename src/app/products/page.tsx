@@ -2,11 +2,12 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Button, Container, CtaBand, Eyebrow, Icon, PageHero, SectionHeading } from "@/components/ui";
+import { GreenhouseIso } from "@/components/greenhouse-iso";
 import { products, type IconName } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Products & Solutions",
-  description: "Technology products developed by SYNTRIX, including AquaNex, an intelligent IoT water monitoring and management system.",
+  description: "Technology products developed by SYNTRIX, including AquaNex for water monitoring and GrowNex for greenhouse automation.",
 };
 
 const roadmap: { icon: IconName; title: string }[] = [
@@ -30,8 +31,10 @@ export default function ProductsPage() {
           <div className="mt-14 space-y-10">
             {products.map((p, i) => (
               <article key={p.slug} className="grid overflow-hidden border border-rule lg:grid-cols-2">
-                <Link href={p.href} className={`relative block min-h-72 ${i % 2 ? "lg:order-2" : ""}`}>
-                  <Image src={p.image} alt={`${p.name} overview`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                <Link href={p.href} className={`relative block min-h-72 ${p.image ? "" : "flex items-center bg-mist p-6"} ${i % 2 ? "lg:order-2" : ""}`}>
+                  {p.image
+                    ? <Image src={p.image} alt={`${p.name} overview`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
+                    : <GreenhouseIso scene="overview" />}
                 </Link>
                 <div className="flex flex-col justify-center p-8 lg:p-12">
                   <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark">Product 0{i + 1}</p>
