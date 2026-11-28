@@ -1,0 +1,11 @@
+{
+  "slug": "00_corporate_base_navy_gold",
+  "name": "Corporate Base | Navy & Gold",
+  "category": "Corporate",
+  "description": "Master SYNTRIX brand for corporate use",
+  "primary": "#0B1F4B",
+  "secondary": "#FFFFFF",
+  "accent": "#F9B000",
+  "background_dark": "#0B1F4B",
+  "background_light": "#FFFFFF"
+}
