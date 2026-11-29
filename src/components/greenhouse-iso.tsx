@@ -44,9 +44,9 @@ const plantsX = Array.from({ length: 8 }, (_, i) => 1.6 + i * 1.25);
 const nozzles = Array.from({ length: 9 }, (_, i) => 1.2 + i * 1.2);
 
 type Tone = "ok" | "warn" | "act" | "info";
-type Chip = { x: number; y: number; text: string; tone: Tone; to?: Pt };
+export type Chip = { x: number; y: number; text: string; tone: Tone; to?: Pt };
 
-function Chips({ chips }: { chips: Chip[] }) {
+export function Chips({ chips }: { chips: Chip[] }) {
   const dot = { ok: "#5bad3f", warn: "#f5a524", act: "#c4f07a", info: "#7fb2e5" };
   return (
     <g>

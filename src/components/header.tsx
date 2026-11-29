@@ -55,8 +55,14 @@ export function Header() {
     (document.activeElement as HTMLElement | null)?.blur();
   };
 
+  // A link to the page you're already on does nothing in Next.js; take it as "back to the top".
+  const toTop = (e: React.MouseEvent) => {
+    const a = (e.target as HTMLElement).closest("a");
+    if (a && !a.hash && a.pathname === pathname) window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   return (
-    <header className="sticky top-0 z-50 border-b border-rule bg-white/95 backdrop-blur">
+    <header onClick={toTop} className="sticky top-0 z-50 border-b border-rule bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="SYNTRIX home" className="shrink-0" onClick={closeAll}>
           <Image src="/logo/syntrix-logo-light.svg" alt="SYNTRIX" width={1600} height={280} priority className="h-8 w-auto dark:hidden" />

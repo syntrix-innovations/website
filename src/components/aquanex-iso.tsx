@@ -1,5 +1,8 @@
 // Isometric "how it works" scene for AquaNex. Pure SVG + CSS/SMIL, no JS.
 // One 12s cycle in four 3s phases: Sense → Connect → Centralise → Inform.
+// Palette and tag chips match the GrowNex scenes (greenhouse-iso).
+
+import { Chips, type Chip } from "@/components/greenhouse-iso";
 
 const S = 24; // px per grid unit
 const OX = 300;
@@ -51,6 +54,9 @@ const TREES = [
   { x: 15.5, y: 0.3, r: 9 },
   { x: 10.1, y: 12.6, r: 10 },
 ];
+
+// Phone tiles: water level per field (Field 3 is the dry one).
+const FIELDS: [string, string][] = [["82%", "#d9efc8"], ["76%", "#d9efc8"], ["Low", "#ffe6b3"], ["80%", "#cfe7f4"], ["Good", "#d9efc8"], ["71%", "#cfe7f4"]];
 
 const post: Faces = { top: "#ffffff", left: "#f1f4f7", right: "#d3dae2" };
 const band: Faces = { top: "#c4f07a", left: "#9fd657", right: "#7fb83d" };
@@ -129,6 +135,10 @@ export function AquaNexIso() {
   const hops = SENSORS.map((s) => ({ d: arc(tips[s.id], tips[s.to]), relay: s.to !== "m" }));
   const cloud: Pt = [560, 52];
   const phone = { x: 680, y: 62 };
+  const CHIPS: Chip[] = [
+    { x: 150, y: 118, text: "Water level · Normal", tone: "ok", to: P(SENSORS[0].x, SENSORS[0].y) },
+    { x: 640, y: 420, text: "Master node · senses its field too", tone: "act", to: P(MASTER.x + 0.4, MASTER.y + 0.4) },
+  ];
   const up = `M${M[0] + 8} ${M[1]} C${M[0] + 30} ${M[1] - 80} ${cloud[0] - 90} ${cloud[1] + 10} ${cloud[0] - 44} ${cloud[1] + 6}`;
   const down = `M${cloud[0] + 46} ${cloud[1] + 6} C${cloud[0] + 100} ${cloud[1] + 4} ${phone.x + 30} ${phone.y - 20} ${phone.x + 44} ${phone.y + 4}`;
 
@@ -152,12 +162,12 @@ export function AquaNexIso() {
           <stop offset="1" stopColor="#6e4b28" />
         </linearGradient>
         <linearGradient id="crop" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#8fcf4f" />
-          <stop offset="1" stopColor="#5fa834" />
+          <stop offset="0" stopColor="#c6e6a4" />
+          <stop offset="1" stopColor="#9fd07a" />
         </linearGradient>
         <linearGradient id="cropDry" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stopColor="#c9d266" />
-          <stop offset="1" stopColor="#9fb046" />
+          <stop offset="0" stopColor="#efe6b8" />
+          <stop offset="1" stopColor="#dccf8a" />
         </linearGradient>
         <radialGradient id="pad">
           <stop offset="0" stopColor="#e4ff9e" stopOpacity="0.95" />
@@ -168,6 +178,10 @@ export function AquaNexIso() {
           <stop offset="0" stopColor="#8fd05c" />
           <stop offset="1" stopColor="#3f8a2e" />
         </radialGradient>
+        <linearGradient id="grass" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stopColor="#d9ecc4" />
+          <stop offset="1" stopColor="#bcd9a0" />
+        </linearGradient>
         <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="2.2" result="b" />
           <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
@@ -180,9 +194,9 @@ export function AquaNexIso() {
       {/* Land: thick soil block with a grass lip */}
       <polygon points={pts(P(0, LAND.d), P(LAND.w, LAND.d), P(LAND.w, LAND.d, -1), P(0, LAND.d, -1))} fill="url(#soilL)" />
       <polygon points={pts(P(LAND.w, 0), P(LAND.w, LAND.d), P(LAND.w, LAND.d, -1), P(LAND.w, 0, -1))} fill="url(#soilR)" />
-      <polygon points={pts(P(0, LAND.d), P(LAND.w, LAND.d), P(LAND.w, LAND.d, -0.2), P(0, LAND.d, -0.2))} fill="#6fae3f" />
-      <polygon points={pts(P(LAND.w, 0), P(LAND.w, LAND.d), P(LAND.w, LAND.d, -0.2), P(LAND.w, 0, -0.2))} fill="#5a9532" />
-      <polygon points={quad(0, 0, LAND.w, LAND.d)} fill="#e6d9b6" />
+      <polygon points={pts(P(0, LAND.d), P(LAND.w, LAND.d), P(LAND.w, LAND.d, -0.2), P(0, LAND.d, -0.2))} fill="#7cb94a" />
+      <polygon points={pts(P(LAND.w, 0), P(LAND.w, LAND.d), P(LAND.w, LAND.d, -0.2), P(LAND.w, 0, -0.2))} fill="#62a03a" />
+      <polygon points={quad(0, 0, LAND.w, LAND.d)} fill="url(#grass)" />
 
       {/* Crop fields */}
       {rows.map((y, r) => cols.map((x, c) => {
@@ -191,9 +205,9 @@ export function AquaNexIso() {
         for (let yy = y + 0.22; yy < y + FD - 0.1; yy += 0.3) lines.push(yy);
         return (
           <g key={`${c}${r}`}>
-            <Box x={x} y={y} w={FW} d={FD} h={0.32} c={{ top: dry ? "url(#cropDry)" : "url(#crop)", left: dry ? "#8a9a3c" : "#4f8f2a", right: dry ? "#77862f" : "#3f7a22" }} />
+            <Box x={x} y={y} w={FW} d={FD} h={0.32} c={{ top: dry ? "url(#cropDry)" : "url(#crop)", left: dry ? "#b9ad66" : "#7cb94a", right: dry ? "#a09452" : "#62a03a" }} />
             {lines.map((yy) => (
-              <path key={yy} d={`M${P(x + 0.12, yy, 0.32).join(" ")} L${P(x + FW - 0.12, yy, 0.32).join(" ")}`} stroke={dry ? "#8e9f3e" : "#4c9128"} strokeWidth="2.6" strokeLinecap="round" opacity="0.75" />
+              <path key={yy} d={`M${P(x + 0.12, yy, 0.32).join(" ")} L${P(x + FW - 0.12, yy, 0.32).join(" ")}`} stroke={dry ? "#c8b86b" : "#5fb33f"} strokeWidth="3" strokeLinecap="round" strokeDasharray="0.1 7" opacity="0.9" />
             ))}
           </g>
         );
@@ -219,25 +233,30 @@ export function AquaNexIso() {
         </g>
       </g>
 
-      {/* Phone */}
-      <g transform={`translate(${phone.x} ${phone.y})`}>
-        <g filter="url(#soft)">
-          <rect width="104" height="206" rx="20" fill="#2f6b2a" />
-          <rect x="3" y="3" width="98" height="200" rx="17" fill="#3e8a35" />
-        </g>
+      {/* Phone (GrowNex style) */}
+      <g transform={`translate(${phone.x} ${phone.y})`} filter="url(#soft)">
+        <rect width="104" height="206" rx="20" fill="#2f6b2a" />
+        <rect x="3" y="3" width="98" height="200" rx="17" fill="#3e8a35" />
         <rect x="8" y="8" width="88" height="190" rx="13" fill="#ffffff" />
-        <rect x="38" y="15" width="28" height="8" rx="4" fill="#1d2a20" />
-        {[0, 1].flatMap((r) => [0, 1, 2].map((c) => (
-          <rect key={`${r}${c}`} x={17 + c * 24} y={46 + r * 24} width="21" height="21" rx="3"
-            fill={r === 0 && c === 2 ? "#f9d28b" : r === 1 && c === 1 ? "#8cd23f" : "#b9d8f5"} />
-        )))}
-        <path d="M18 160 l14-10 12 6 14-14 12 6 14-14" stroke="#4fa83a" strokeWidth="3" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-        <g className="iso-pop" style={phase(3)}>
-          <rect x="-84" y="96" width="126" height="32" rx="9" fill="#1e5514" />
-          <circle cx="-71" cy="112" r="4" fill="#f6c453" />
-          <text x="-62" y="116" fill="#ffffff" fontSize="11" fontWeight="600">Field 3 · Low water</text>
-        </g>
       </g>
+      <g transform={`translate(${phone.x} ${phone.y})`}>
+        <rect x="38" y="15" width="28" height="8" rx="4" fill="#1d2a20" />
+        <text x="17" y="40" fontSize="9" fontWeight="700" fill="#17251a">My fields</text>
+        {FIELDS.map(([v, c], i) => (
+          <g key={i} transform={`translate(${17 + (i % 3) * 24} ${48 + Math.floor(i / 3) * 30})`}>
+            <rect width="21" height="26" rx="4" fill={c} />
+            <text x="10.5" y="10" textAnchor="middle" fontSize="6" fill="#5b6b5d">F{i + 1}</text>
+            <text x="10.5" y="20" textAnchor="middle" fontSize="7" fontWeight="700" fill="#17251a">{v}</text>
+          </g>
+        ))}
+        <text x="17" y="125" fontSize="8" fill="#5b6b5d">Water level · 7 days</text>
+        <path d="M18 168 l12-8 12 4 12-12 12 5 16-15" stroke="#5bad3f" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M18 176 H86" stroke="#dfe6d6" />
+      </g>
+      <g className="iso-pop" style={phase(3)}>
+        <Chips chips={[{ x: phone.x - 82, y: phone.y + 150, text: "Field 3 · Low water", tone: "warn" }]} />
+      </g>
+      <Chips chips={CHIPS} />
 
       {/* Packets: relayed hops first, then into the master, then up and out */}
       {hops.map((h, i) => (

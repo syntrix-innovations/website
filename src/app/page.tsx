@@ -4,63 +4,48 @@ import { Button, Container, CtaBand, Eyebrow, Icon, SectionHeading } from "@/com
 import { HeroCircuit } from "@/components/hero-circuit";
 import { capabilities, founders, industries, process, whySyntrix } from "@/lib/site";
 
-const ticker = [
-  "Embedded Firmware", "Circuit Design", "Sensor Networks", "LoRa · NB-IoT · Cellular", "Cloud Platforms",
-  "ERP Systems", "Process Automation", "Remote Monitoring", "Rapid Prototyping", "Data & Analytics", "AI-Assisted Workflows",
-];
-
 export default function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="hero-grid relative overflow-hidden bg-navy text-white">
+      <section className="hero-grid relative [--grid:rgb(11_31_75/0.05)] dark:[--grid:rgb(255_255_255/0.035)] overflow-hidden border-b border-rule bg-white text-navy-900 dark:border-white/10 dark:bg-navy dark:text-white">
         <div className="drift pointer-events-none absolute -right-32 -top-40 h-[40rem] w-[40rem] rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-[#1b3a6b]/40 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-navy/5 blur-3xl dark:bg-[#1b3a6b]/40" aria-hidden="true" />
         <Container className="relative grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
           <div>
-            <p className="rise flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold">
-              <span className="rule-draw h-px w-8 bg-gold" aria-hidden="true" />
+            <p className="rise flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark dark:text-gold">
+              <span className="rule-draw h-px w-8 bg-gold-dark dark:bg-gold" aria-hidden="true" />
               Technology &amp; Innovation Company
             </p>
             <h1 className="mt-6 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[4rem]">
               <span className="rise block" style={{ animationDelay: "0.1s" }}>Engineering Ideas.</span>
-              <span className="rise block bg-gradient-to-r from-gold via-gold-light to-gold bg-clip-text text-transparent" style={{ animationDelay: "0.25s" }}>
+              <span className="rise block bg-gradient-to-r from-[#b77f00] via-gold-dark to-[#b77f00] bg-clip-text dark:from-gold dark:via-gold-light dark:to-gold text-transparent" style={{ animationDelay: "0.25s" }}>
                 Creating Intelligent Solutions.
               </span>
             </h1>
-            <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-white/75" style={{ animationDelay: "0.4s" }}>
+            <p className="rise mt-7 max-w-xl text-lg leading-relaxed text-body dark:text-white/75" style={{ animationDelay: "0.4s" }}>
               At SYNTRIX, we transform ideas into meaningful technology. Through engineering, innovation and intelligent development, we create practical solutions that address real-world challenges and contribute to a smarter, more connected future.
             </p>
-            <p className="rise mt-4 max-w-xl text-white/55" style={{ animationDelay: "0.5s" }}>
+            <p className="rise mt-4 max-w-xl text-navy-900/60 dark:text-white/55" style={{ animationDelay: "0.5s" }}>
               From electronic systems and IoT technologies to enterprise software and intelligent automation, we bring ideas to life.
             </p>
             <div className="rise mt-10 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.6s" }}>
               <Button href="/solutions" className="group shadow-lg shadow-gold/20">
                 Explore Our Solutions <Icon name="arrow" className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Button>
-              <Button href="/contact" variant="outline">Discuss Your Project</Button>
+              <Button href="/contact" variant="ghost" className="dark:border-white/30 dark:text-white dark:hover:border-gold dark:hover:text-gold">Discuss Your Project</Button>
             </div>
+            <ul className="rise mt-10 grid gap-x-6 gap-y-3 border-t border-rule pt-6 text-sm text-navy-900/75 sm:grid-cols-3 dark:border-white/10 dark:text-white/70" style={{ animationDelay: "0.7s" }}>
+              {["Hardware to cloud", "Own products in the field", "Prototype to production"].map((t) => (
+                <li key={t} className="flex items-center gap-2"><Icon name="check" className="h-4 w-4 shrink-0 text-gold-dark dark:text-gold" />{t}</li>
+              ))}
+            </ul>
           </div>
 
           <div className="rise" style={{ animationDelay: "0.3s" }}>
             <HeroCircuit />
           </div>
         </Container>
-      </section>
-
-      {/* Capability ticker */}
-      <section className="marquee-wrap overflow-hidden border-y border-white/10 bg-navy-900 py-5" aria-label="What we work with">
-        <div className="marquee flex w-max">
-          {[0, 1].map((copy) => (
-            <ul key={copy} className="flex shrink-0 items-center" aria-hidden={copy === 1}>
-              {ticker.map((t) => (
-                <li key={t} className="flex items-center whitespace-nowrap px-8 text-sm font-medium uppercase tracking-[0.18em] text-white/60">
-                  <span className="mr-8 h-1.5 w-1.5 rotate-45 bg-gold" aria-hidden="true" />{t}
-                </li>
-              ))}
-            </ul>
-          ))}
-        </div>
       </section>
 
       {/* Introduction */}

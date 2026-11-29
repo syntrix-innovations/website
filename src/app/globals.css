@@ -73,9 +73,10 @@ body {
 
 /* Fine engineering grid on navy heroes */
 .hero-grid {
+  --grid: rgb(255 255 255 / 0.035);
   background-image:
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
   background-size: 56px 56px;
 }
 
@@ -117,6 +118,13 @@ body {
   }
 
   /* Slow ambient drift for hero light */
+  .orbit {
+    animation: orbit 30s linear infinite;
+    transform-origin: 200px 200px;
+  }
+  @keyframes orbit {
+    to { transform: rotate(360deg); }
+  }
   .drift {
     animation: drift 18s ease-in-out infinite alternate;
   }
@@ -124,16 +132,6 @@ body {
     to { transform: translate(-6%, 8%) scale(1.1); }
   }
 
-  /* Capability ticker */
-  .marquee {
-    animation: marquee 40s linear infinite;
-  }
-  .marquee-wrap:hover .marquee {
-    animation-play-state: paused;
-  }
-  @keyframes marquee {
-    to { transform: translateX(-50%); }
-  }
 
   /* AquaNex isometric scene (how it works): 12s cycle, four 3s phases (delays set inline) */
   .iso-water {
@@ -220,6 +218,12 @@ body {
     from { opacity: 0.1; }
     to { opacity: 0.38; }
   }
+  .awd-wave {
+    animation: awd-wave 3s linear infinite;
+  }
+  @keyframes awd-wave {
+    to { transform: translateX(-32px); }
+  }
   .gh-drop {
     animation: gh-drop 1.4s ease-in infinite both;
   }
@@ -234,7 +238,7 @@ body {
     .reveal {
       animation: reveal linear both;
       animation-timeline: view();
-      animation-range: entry 5% cover 25%;
+      animation-range: entry 0% entry 60%;
     }
     @keyframes reveal {
       from { opacity: 0; transform: translateY(32px); }

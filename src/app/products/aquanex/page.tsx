@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AquaNexIso, IsoSteps } from "@/components/aquanex-iso";
+import { AwdStage } from "@/components/awd-stage";
+import { AquaNexDashboard } from "@/components/aquanex-dashboard";
 
 export const metadata: Metadata = {
   title: "AquaNex | Intelligent Water Monitoring & Management",
@@ -61,9 +63,9 @@ const pillars = [
 ] as const;
 
 const awdSteps = [
-  { title: "Flood", text: "The field is irrigated to a shallow standing water level.", level: 80 },
-  { title: "Let it dry", text: "Water soaks in and drops below the soil surface. Roots grow deeper and the soil breathes.", level: 30 },
-  { title: "Re-flood on time", text: "When the level reaches a safe point, AquaNex lets you know it is time to irrigate again.", level: 12 },
+  { title: "Flood", text: "The field is irrigated to a shallow standing water level." },
+  { title: "Let it dry", text: "Water soaks in and drops below the soil surface. Roots grow deeper and the soil breathes." },
+  { title: "Re-flood on time", text: "When the level reaches a safe point, AquaNex lets you know it is time to irrigate again." },
 ];
 
 // Key capabilities from the brief, in plain language.
@@ -222,15 +224,8 @@ export default function AquaNexPage() {
           <div className="mt-14 grid gap-6 md:grid-cols-3">
             {awdSteps.map((s, i) => (
               <div key={s.title} className="reveal rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="relative h-32 overflow-hidden rounded-xl bg-gradient-to-b from-sky-50 to-white" aria-hidden="true">
-                  <div className="absolute inset-x-0 bottom-0 h-10 bg-[#8a6b47]" />
-                  <div className="absolute inset-x-0 bottom-0 bg-sky-400/50" style={{ height: `${s.level}%` }} />
-                  <div className="absolute inset-x-0 bottom-10 border-t-2 border-dashed border-[#5e4529]" />
-                  <div className="absolute bottom-6 left-1/2 flex -translate-x-1/2 gap-3">
-                    {[0, 1, 2, 3, 4].map((k) => (
-                      <div key={k} className="h-16 w-1 origin-bottom rounded-full bg-brand" style={{ transform: `rotate(${(k - 2) * 8}deg)` }} />
-                    ))}
-                  </div>
+                <div className="overflow-hidden rounded-xl border border-line">
+                  <AwdStage stage={i as 0 | 1 | 2} />
                 </div>
                 <p className="mt-5 text-sm font-semibold text-brand-dark">Step {i + 1}</p>
                 <h3 className="mt-1 text-xl font-bold">{s.title}</h3>
@@ -275,7 +270,7 @@ export default function AquaNexPage() {
               ))}
             </ul>
           </div>
-          <Image src="/images/dashboard.jpg" alt="AquaNex dashboard on laptop and phone" width={535} height={305} className="reveal h-auto w-full rounded-3xl shadow-2xl ring-1 ring-white/10" />
+          <div className="reveal"><AquaNexDashboard /></div>
         </div>
       </section>
 
