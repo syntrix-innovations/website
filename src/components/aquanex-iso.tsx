@@ -47,6 +47,7 @@ const SENSORS = [
   { id: "f", ...fieldCentre(2, 2), to: "g" },
   { id: "g", ...fieldCentre(2, 1), to: "m" },
 ];
+const LOW = "b"; // node in "Field 3", the dry one on the phone
 const TREES = [
   { x: 5.05, y: -0.1, r: 12 },
   { x: 15.5, y: 4.1, r: 11 },
@@ -58,46 +59,70 @@ const TREES = [
 // Phone tiles: water level per field (Field 3 is the dry one).
 const FIELDS: [string, string][] = [["82%", "#d9efc8"], ["76%", "#d9efc8"], ["Low", "#ffe6b3"], ["80%", "#cfe7f4"], ["Good", "#d9efc8"], ["71%", "#cfe7f4"]];
 
-const post: Faces = { top: "#ffffff", left: "#f1f4f7", right: "#d3dae2" };
-const band: Faces = { top: "#c4f07a", left: "#9fd657", right: "#7fb83d" };
-const H = { s: 2.1, m: 2.7 };
-const tipOf = (n: { x: number; y: number }, master = false) => P(n.x, n.y, (master ? H.m : H.s) + 0.95);
+// Nodes drawn like the real AquaNex unit: enclosure on a ½″ pole, solar lid, red beacon, LoRa antenna on the side.
+const shell: Faces = { top: "#f4f6f8", left: "#e6eaee", right: "#c9d1da" };
+const lidF: Faces = { top: "#ffffff", left: "#eef1f4", right: "#d3dae2" };
+const galv: Faces = { top: "#eef1f4", left: "#c9ced4", right: "#9aa4ae" };
+const H = { s: 2.1, m: 2.7 }; // top of the lid
+const dims = (master: boolean) => {
+  const k = master ? 1.3 : 1;
+  return { k, bw: 1.1 * k, bd: 1.0 * k, bh: 0.62 * k };
+};
+// Antenna sits on the right wall, towards the back; its tip is where radio packets start and land.
+const tipOf = (n: { x: number; y: number }, master = false) => {
+  const { k, bw, bd } = dims(master);
+  return P(n.x + bw / 2 + 0.08 * k, n.y - bd / 4, (master ? H.m : H.s) + 0.95 * k);
+};
 
-function Node({ x, y, master = false }: { x: number; y: number; master?: boolean }) {
+function Node({ x, y, master = false, alarm = false }: { x: number; y: number; master?: boolean; alarm?: boolean }) {
+  const { k, bw, bd, bh } = dims(master);
   const h = master ? H.m : H.s;
-  const w = master ? 0.72 : 0.5;
-  const pw = master ? 1.05 : 0.8;
+  const z0 = h - bh - 0.06 * k; // enclosure bottom
   const [bx, by] = P(x, y);
   const [tx, ty] = tipOf({ x, y }, master);
-  const [cx, cy] = P(x, y, h + 0.2);
+  const [ax, ay] = P(x + bw / 2 + 0.08 * k, y - bd / 4, z0 + bh * 0.45);
   const g = ground(master ? 1.15 : 0.9);
-  const grid = [1 / 3, 2 / 3];
-  const px = x - pw / 2;
-  const py = y - pw / 2;
-  const pz = h + 0.18;
+  // solar panel inset on the lid, towards the front
+  const sx = x - bw / 2 + 0.1 * k, sy = y - bd / 2 + 0.28 * k, sw = bw - 0.2 * k, sd = bd - 0.38 * k;
+  const pr = 0.07 * k;
+  const [rx, ry] = P(x + bw / 2 - 0.16 * k, y - bd / 2 + 0.14 * k, h);
+  const [lx, ly] = P(x - bw / 2 + 0.22 * k, y + bd / 2, z0 + bh * 0.3);
   return (
     <g>
       {/* glow pad on the crop */}
       <ellipse cx={bx} cy={by} {...g} fill="url(#pad)" />
       <ellipse cx={bx} cy={by} rx={g.rx * 0.55} ry={g.ry * 0.55} fill="none" stroke="#d6ff8f" strokeWidth="2" opacity="0.9" />
       <ellipse cx={bx} cy={by} rx={g.rx * 0.55} ry={g.ry * 0.55} fill="none" stroke="#c4f07a" strokeWidth="2" className="iso-ring" style={phase(master ? 2 : 0)} />
-      <ellipse cx={bx + 10} cy={by + 2} rx={w * 26} ry={w * 9} fill="#1f4d12" opacity="0.25" />
-      {/* housing */}
-      <Box x={x - w / 2} y={y - w / 2} w={w} d={w} h={h} c={post} />
-      <Box x={x - w / 2 - 0.01} y={y - w / 2 - 0.01} w={w + 0.02} d={w + 0.02} h={0.14} z={h - (master ? 0.75 : 0.6)} c={band} />
-      <polygon points={pts(P(x - w / 2 + 0.1, y + w / 2, h - 1.25), P(x + w / 2 - 0.1, y + w / 2, h - 1.25), P(x + w / 2 - 0.1, y + w / 2, h - 0.95), P(x - w / 2 + 0.1, y + w / 2, h - 0.95))} fill="#d9e0e8" />
+      <ellipse cx={bx + 14 * k} cy={by + 3} rx={22 * k} ry={8 * k} fill="#1f4d12" opacity="0.22" />
+      {/* pole */}
+      <Box x={x - pr} y={y - pr} w={pr * 2} d={pr * 2} h={z0} c={galv} />
+      <Box x={x - pr - 0.04} y={y - pr - 0.04} w={pr * 2 + 0.08} d={pr * 2 + 0.08} h={0.1} z={z0 * 0.55} c={{ top: "#4a5059", left: "#3b4049", right: "#2f343b" }} />
+      {/* enclosure + lid */}
+      <Box x={x - bw / 2} y={y - bd / 2} w={bw} d={bd} h={bh} z={z0} c={shell} />
+      <Box x={x - bw / 2 - 0.03} y={y - bd / 2 - 0.03} w={bw + 0.06} d={bd + 0.06} h={0.06 * k} z={h - 0.06 * k} c={lidF} />
+      <circle cx={lx} cy={ly} r={1.6 * k} fill="#8cd23f" className="gh-blink" />
       {/* solar panel */}
-      <Box x={x - 0.08} y={y - 0.08} w={0.16} d={0.16} h={0.18} z={h} c={post} />
-      <Box x={px} y={py} w={pw} d={pw} h={0.06} z={pz} c={{ top: "#244a86", left: "#cfd6de", right: "#aeb8c4" }} />
-      <g stroke="#6f95cf" strokeWidth="0.7" opacity="0.8">
-        {grid.map((t) => (
-          <path key={t} d={`M${P(px + pw * t, py, pz + 0.06).join(" ")} L${P(px + pw * t, py + pw, pz + 0.06).join(" ")} M${P(px, py + pw * t, pz + 0.06).join(" ")} L${P(px + pw, py + pw * t, pz + 0.06).join(" ")}`} />
+      <polygon points={quad(sx, sy, sw, sd, h + 0.005)} fill="#244a86" stroke="#9fb3d1" strokeWidth="0.6" />
+      <g stroke="#6f95cf" strokeWidth="0.6" opacity="0.85">
+        {[1 / 4, 2 / 4, 3 / 4].map((t) => (
+          <path key={t} d={`M${P(sx + sw * t, sy, h).join(" ")} L${P(sx + sw * t, sy + sd, h).join(" ")}`} />
         ))}
+        <path d={`M${P(sx, sy + sd / 2, h).join(" ")} L${P(sx + sw, sy + sd / 2, h).join(" ")}`} />
       </g>
-      {/* antenna */}
-      <path d={`M${cx + 8} ${cy - 2} L${tx + 8} ${ty}`} stroke="#4b5567" strokeWidth={master ? 2 : 1.6} strokeLinecap="round" />
-      <circle cx={tx + 8} cy={ty} r={master ? 10 : 8} fill="#c4f07a" className="iso-glow" style={phase(master ? 2 : 0)} />
-      <circle cx={tx + 8} cy={ty} r={master ? 3.2 : 2.6} fill="#8cd23f" />
+      {/* hazard beacon: off (clear) normally, flashing red on the low-water field */}
+      <ellipse cx={rx} cy={ry} rx={3.2 * k} ry={1.8 * k} fill="#b8bec6" />
+      <path d={`M${rx - 2.6 * k} ${ry} a${2.6 * k} ${2.6 * k} 0 0 1 ${5.2 * k} 0 Z`} fill={alarm ? "#ff3b2a" : "#e9edf1"} stroke="#c9d1da" strokeWidth="0.5" />
+      {alarm && (
+        <g className="gh-blink">
+          <circle cx={rx} cy={ry - 1.5} r={14} fill="#ff3b2a" opacity="0.3" />
+          <circle cx={rx} cy={ry - 1.5} r={5} fill="#ff5a3d" />
+        </g>
+      )}
+      {/* LoRa antenna on the side wall */}
+      <path d={`M${ax} ${ay} L${tx} ${ty}`} stroke="#22262c" strokeWidth={2.6 * k} strokeLinecap="round" />
+      <path d={`M${ax - 1.6 * k} ${ay} h${3.2 * k}`} stroke="#8a949e" strokeWidth={2 * k} />
+      <circle cx={tx} cy={ty} r={master ? 10 : 8} fill="#c4f07a" className="iso-glow" style={phase(master ? 2 : 0)} />
+      <circle cx={tx} cy={ty} r={master ? 3.2 : 2.6} fill="#8cd23f" />
     </g>
   );
 }
@@ -114,11 +139,18 @@ function Tree({ x, y, r }: { x: number; y: number; r: number }) {
 }
 
 // Data packet riding a path during [from, to] of the 12s cycle.
-function Packet({ path, from, to, r = 3.5 }: { path: string; from: number; to: number; r?: number }) {
+function Packet({ path, from, to, r = 3.5, label }: { path: string; from: number; to: number; r?: number; label?: string }) {
+  const lw = label ? label.length * 5.4 + 16 : 0;
   return (
     <g opacity="0" className="pulse">
       <circle r={r + 5} fill="#d6ff8f" opacity="0.45" />
-      <circle r={r} fill="#ffffff" />
+      <circle r={r} fill="#ffffff" stroke="#5bad3f" strokeWidth="1.5" />
+      {label && (
+        <g transform="translate(0 -16)">
+          <rect x={-lw / 2} y="-9" width={lw} height="18" rx="9" fill="#1e5514" />
+          <text textAnchor="middle" y="3.5" fontSize="9" fontWeight="700" fill="#ffffff">{label}</text>
+        </g>
+      )}
       <animateMotion dur="12s" repeatCount="indefinite" path={path} keyPoints="0;0;1;1" keyTimes={`0;${from};${to};1`} calcMode="linear" />
       <animate attributeName="opacity" dur="12s" repeatCount="indefinite" values="0;0;1;1;0;0" keyTimes={`0;${from};${from + 0.01};${to};${to + 0.01};1`} />
     </g>
@@ -126,7 +158,7 @@ function Packet({ path, from, to, r = 3.5 }: { path: string; from: number; to: n
 }
 
 const arc = (a: Pt, b: Pt, lift = 40) =>
-  `M${(a[0] + 8).toFixed(1)} ${a[1].toFixed(1)} Q${((a[0] + b[0]) / 2 + 8).toFixed(1)} ${((a[1] + b[1]) / 2 - lift).toFixed(1)} ${(b[0] + 8).toFixed(1)} ${b[1].toFixed(1)}`;
+  `M${a[0].toFixed(1)} ${a[1].toFixed(1)} Q${((a[0] + b[0]) / 2).toFixed(1)} ${((a[1] + b[1]) / 2 - lift).toFixed(1)} ${b[0].toFixed(1)} ${b[1].toFixed(1)}`;
 
 export function AquaNexIso() {
   const M = tipOf(MASTER, true);
@@ -139,16 +171,15 @@ export function AquaNexIso() {
     { x: 150, y: 118, text: "Water level · Normal", tone: "ok", to: P(SENSORS[0].x, SENSORS[0].y) },
     { x: 640, y: 420, text: "Master node · senses its field too", tone: "act", to: P(MASTER.x + 0.4, MASTER.y + 0.4) },
   ];
-  const up = `M${M[0] + 8} ${M[1]} C${M[0] + 30} ${M[1] - 80} ${cloud[0] - 90} ${cloud[1] + 10} ${cloud[0] - 44} ${cloud[1] + 6}`;
+  const up = `M${M[0]} ${M[1]} C${M[0] + 22} ${M[1] - 80} ${cloud[0] - 90} ${cloud[1] + 10} ${cloud[0] - 44} ${cloud[1] + 6}`;
   const down = `M${cloud[0] + 46} ${cloud[1] + 6} C${cloud[0] + 100} ${cloud[1] + 4} ${phone.x + 30} ${phone.y - 20} ${phone.x + 44} ${phone.y + 4}`;
 
   const things = [
     ...TREES.map((t) => ({ k: t.x + t.y, el: <Tree key={`t${t.x}${t.y}`} {...t} /> })),
-    ...SENSORS.map((s) => ({ k: s.x + s.y, el: <Node key={s.id} x={s.x} y={s.y} /> })),
+    ...SENSORS.map((s) => ({ k: s.x + s.y, el: <Node key={s.id} x={s.x} y={s.y} alarm={s.id === LOW} /> })),
     { k: MASTER.x + MASTER.y, el: <Node key="m" {...MASTER} master /> },
   ].sort((a, b) => a.k - b.k);
 
-  const dots = { fill: "none", strokeLinecap: "round" as const, strokeDasharray: "0.1 9.9", className: "iso-flow" };
 
   return (
     <svg viewBox="0 0 800 500" className="h-auto w-full" role="img" aria-label="Sensor nodes spread across green crop fields pass readings wirelessly from node to node to a master node in the centre field, which also senses its own field. The master node sends everything to the cloud and on to your phone.">
@@ -182,10 +213,6 @@ export function AquaNexIso() {
           <stop offset="0" stopColor="#d9ecc4" />
           <stop offset="1" stopColor="#bcd9a0" />
         </linearGradient>
-        <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
-          <feGaussianBlur stdDeviation="2.2" result="b" />
-          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
-        </filter>
         <filter id="soft" x="-30%" y="-30%" width="160%" height="180%">
           <feDropShadow dx="0" dy="6" stdDeviation="6" floodColor="#1f3a2a" floodOpacity="0.14" />
         </filter>
@@ -214,13 +241,6 @@ export function AquaNexIso() {
       }))}
 
       {things.map((t) => t.el)}
-
-      {/* Wireless hops: glowing dotted arcs */}
-      <g filter="url(#glow)">
-        {hops.map((h) => <path key={h.d} d={h.d} stroke="#c4f07a" strokeWidth="4" {...dots} />)}
-        <path d={up} stroke="#7cc242" strokeWidth="3.5" {...dots} />
-        <path d={down} stroke="#7cc242" strokeWidth="3.5" {...dots} />
-      </g>
 
       {/* Cloud */}
       <g transform={`translate(${cloud[0]} ${cloud[1]})`}>
@@ -253,17 +273,26 @@ export function AquaNexIso() {
         <path d="M18 168 l12-8 12 4 12-12 12 5 16-15" stroke="#5bad3f" strokeWidth="2.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
         <path d="M18 176 H86" stroke="#dfe6d6" />
       </g>
-      <g className="iso-pop" style={phase(3)}>
-        <Chips chips={[{ x: phone.x - 82, y: phone.y + 150, text: "Field 3 · Low water", tone: "warn" }]} />
+      {/* Alert lands on the phone: banner drops in, Field 3 tile and the phone ping */}
+      <g className="iso-recv">
+        <rect x={phone.x - 6} y={phone.y - 6} width="116" height="218" rx="25" fill="none" stroke="#f5a524" strokeWidth="2.5" />
+        <rect x={phone.x + 65} y={phone.y + 48} width="21" height="26" rx="4" fill="none" stroke="#f5a524" strokeWidth="2" />
+        <g transform={`translate(${phone.x + 12} ${phone.y + 112})`}>
+          <rect width="80" height="30" rx="8" fill="#ffffff" stroke="#f5c46b" filter="url(#soft)" />
+          <circle cx="11" cy="15" r="6" fill="#fff1d6" />
+          <path d="M11 11.5 v4 M11 18 v0.3" stroke="#d98a00" strokeWidth="1.6" strokeLinecap="round" />
+          <text x="21" y="13" fontSize="6.6" fontWeight="700" fill="#17251a">AquaNex alert</text>
+          <text x="21" y="22.5" fontSize="6" fill="#8a5a00">Field 3 · Low water</text>
+        </g>
       </g>
       <Chips chips={CHIPS} />
 
       {/* Packets: relayed hops first, then into the master, then up and out */}
       {hops.map((h, i) => (
-        <Packet key={h.d} path={h.d} from={(h.relay ? 0.25 : 0.33) + (i % 3) * 0.02} to={(h.relay ? 0.33 : 0.46) + (i % 3) * 0.02} />
+        <Packet key={h.d} path={h.d} r={4} from={(h.relay ? 0.25 : 0.33) + (i % 3) * 0.02} to={(h.relay ? 0.33 : 0.46) + (i % 3) * 0.02} />
       ))}
-      <Packet path={up} from={0.52} to={0.68} r={4} />
-      <Packet path={down} from={0.76} to={0.86} r={4} />
+      <Packet path={up} from={0.52} to={0.68} r={4.5} label="Water levels · all fields" />
+      <Packet path={down} from={0.76} to={0.86} r={4.5} label="Alert · Field 3" />
     </svg>
   );
 }

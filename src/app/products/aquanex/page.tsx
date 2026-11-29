@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AquaNexIso, IsoSteps } from "@/components/aquanex-iso";
-import { AwdStage } from "@/components/awd-stage";
+import { AwdGauge } from "@/components/awd-gauge";
 import { AquaNexDashboard } from "@/components/aquanex-dashboard";
+import { AquaNexExplode, AquaNexSpin } from "@/components/aquanex-explode";
 
 export const metadata: Metadata = {
   title: "AquaNex | Intelligent Water Monitoring & Management",
@@ -49,6 +50,7 @@ function Eyebrow({ children, light = false }: { children: React.ReactNode; light
 
 const nav = [
   { href: "#how", label: "How it works" },
+  { href: "#inside", label: "Inside" },
   { href: "#why", label: "Why it matters" },
   { href: "#capabilities", label: "Capabilities" },
   { href: "#applications", label: "Applications" },
@@ -63,9 +65,9 @@ const pillars = [
 ] as const;
 
 const awdSteps = [
-  { title: "Flood", text: "The field is irrigated to a shallow standing water level." },
-  { title: "Let it dry", text: "Water soaks in and drops below the soil surface. Roots grow deeper and the soil breathes." },
-  { title: "Re-flood on time", text: "When the level reaches a safe point, AquaNex lets you know it is time to irrigate again." },
+  { title: "Flood", reading: "Flooded", tone: "bg-sky-100 text-sky-800", text: "The field is irrigated to a shallow standing water level." },
+  { title: "Let it dry", reading: "Drying", tone: "bg-mint text-brand-dark", text: "Water soaks in and drops below the soil surface. Roots grow deeper and the soil breathes." },
+  { title: "Re-flood on time", reading: "Irrigate now", tone: "bg-amber-100 text-amber-800", text: "When the field has dried enough, AquaNex lets you know it's time to irrigate again." },
 ];
 
 // Key capabilities from the brief, in plain language.
@@ -133,13 +135,13 @@ export default function AquaNexPage() {
 
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-b from-mist to-white">
-        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1.15fr_0.85fr] lg:py-24">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-16 sm:px-6 lg:grid-cols-[1fr_1.1fr] lg:gap-4 lg:py-16">
           <div>
             <span className="rise inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium text-brand-dark shadow-sm">
               <span className="h-2 w-2 animate-pulse rounded-full bg-brand" />
               Intelligent Water Monitoring &amp; Management
             </span>
-            <h1 className="rise mt-6 text-4xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl" style={{ animationDelay: "0.1s" }}>
+            <h1 className="rise mt-6 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl xl:text-[3.6rem]" style={{ animationDelay: "0.1s" }}>
               Smarter water management.<br />
               <span className="text-brand">Powered by intelligence.</span>
             </h1>
@@ -160,14 +162,22 @@ export default function AquaNexPage() {
               ))}
             </ul>
           </div>
-          <div className="rise relative mx-auto w-full max-w-sm" style={{ animationDelay: "0.2s" }}>
-            <div className="absolute -inset-6 rounded-[2.5rem] bg-mint" aria-hidden="true" />
-            <Image src="/images/device-field.jpg" alt="AquaNex field unit installed in a paddy field" width={278} height={645} priority className="relative h-auto w-full rounded-3xl shadow-2xl" />
-            <div className="absolute -left-4 top-1/3 rounded-2xl border border-line bg-white px-4 py-3 shadow-xl sm:-left-12">
+          {/* Product stage: the real unit turning on a soft pedestal, with live readings around it */}
+          <div className="rise relative mx-auto aspect-square w-full max-w-2xl" style={{ animationDelay: "0.2s" }}>
+            <div className="absolute inset-[6%] rounded-full bg-[radial-gradient(closest-side,var(--color-mint),transparent)]" aria-hidden="true" />
+            <div className="absolute inset-[13%] rounded-full border border-dashed border-brand/25" aria-hidden="true" />
+            <div className="absolute inset-[24%] rounded-full border border-brand/10" aria-hidden="true" />
+            <AquaNexSpin />
+
+            <div className="absolute left-[2%] top-[14%] rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-xl backdrop-blur">
               <p className="text-xs font-medium text-muted">Water level · Field 01</p>
               <p className="flex items-center gap-1.5 text-lg font-bold text-ink"><Icon name="drop" className="h-5 w-5 text-sky-500" />Normal</p>
             </div>
-            <div className="absolute -right-3 bottom-10 rounded-2xl bg-brand-deeper px-4 py-3 text-white shadow-xl sm:-right-10">
+            <div className="absolute right-[2%] top-[46%] rounded-2xl border border-line bg-white/95 px-4 py-3 shadow-xl backdrop-blur">
+              <p className="text-xs font-medium text-muted">Power</p>
+              <p className="flex items-center gap-1.5 font-bold text-ink"><span className="h-2.5 w-2.5 rounded-full bg-gold" />Solar charging</p>
+            </div>
+            <div className="absolute bottom-[14%] left-[8%] rounded-2xl bg-brand-deeper px-4 py-3 text-white shadow-xl">
               <p className="text-xs text-lime">All field units</p>
               <p className="flex items-center gap-2 font-semibold"><span className="h-2 w-2 animate-pulse rounded-full bg-lime" />Online</p>
             </div>
@@ -191,6 +201,9 @@ export default function AquaNexPage() {
           </div>
         </div>
       </section>
+
+      {/* Inside: exploded 3D view of the real enclosure */}
+      <AquaNexExplode />
 
       {/* Our approach */}
       <section className="border-y border-line bg-surface">
@@ -221,17 +234,27 @@ export default function AquaNexPage() {
             </div>
           </div>
 
-          <div className="mt-14 grid gap-6 md:grid-cols-3">
-            {awdSteps.map((s, i) => (
-              <div key={s.title} className="reveal rounded-2xl border border-line bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
-                <div className="overflow-hidden rounded-xl border border-line">
-                  <AwdStage stage={i as 0 | 1 | 2} />
-                </div>
-                <p className="mt-5 text-sm font-semibold text-brand-dark">Step {i + 1}</p>
-                <h3 className="mt-1 text-xl font-bold">{s.title}</h3>
-                <p className="mt-2 text-muted">{s.text}</p>
-              </div>
-            ))}
+          <div className="mt-12 grid items-center gap-10 md:grid-cols-[minmax(0,24rem)_1fr] lg:gap-14">
+            <div className="reveal overflow-hidden rounded-3xl border border-line shadow-sm">
+              <AwdGauge />
+            </div>
+            <div className="reveal">
+              <p className="text-lg text-muted">AquaNex keeps an eye on the water in every field, even when it has soaked below the surface, and tells you when it&apos;s time to irrigate.</p>
+              <ol className="mt-6 space-y-3">
+                {awdSteps.map((s, i) => (
+                  <li key={s.title} className="flex gap-4 rounded-2xl border border-line bg-white p-5">
+                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint text-sm font-bold text-brand-dark">{i + 1}</span>
+                    <div>
+                      <p className="flex flex-wrap items-center gap-2">
+                        <span className="text-lg font-bold">{s.title}</span>
+                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${s.tone}`}>{s.reading}</span>
+                      </p>
+                      <p className="mt-1 text-muted">{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
           </div>
         </div>
       </section>

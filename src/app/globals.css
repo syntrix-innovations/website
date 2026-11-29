@@ -183,6 +183,16 @@ body {
     27%, 100% { border-color: var(--color-line); box-shadow: none; }
   }
 
+  /* Phone receives the alert just as the packet lands (~10.4s into the 12s cycle) */
+  .iso-recv {
+    animation: iso-recv 12s cubic-bezier(0.22, 1, 0.36, 1) -1.6s infinite;
+  }
+  @keyframes iso-recv {
+    0% { opacity: 0; transform: translateY(-10px); }
+    3%, 20% { opacity: 1; transform: none; }
+    24%, 100% { opacity: 0; transform: none; }
+  }
+
   /* GrowNex greenhouse scenes */
   .gh-spin {
     transform-box: fill-box;
