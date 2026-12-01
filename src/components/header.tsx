@@ -111,7 +111,7 @@ export function Header() {
                     {item.menu.items.map((sub) => (
                       <Link key={sub.href} href={sub.href} onClick={closeAll}
                         className={`flex items-center gap-3 py-2 text-sm ${isActive(sub.href) ? activeCls : "text-body"}`}>
-                        <Icon name={sub.icon} className="h-4 w-4 text-gold-dark" />{sub.label}
+                        <Icon name={sub.icon} className="h-4 w-4 text-[#0b1f4b] dark:text-gold" />{sub.label}
                       </Link>
                     ))}
                     <Link href={item.href} onClick={closeAll} className="mt-1 flex items-center gap-2 py-2 text-sm font-semibold text-gold-dark">
@@ -154,7 +154,7 @@ function DesktopDropdown({ item, active, isActive, onNavigate }: {
             {menu.items.map((sub) => (
               <Link key={sub.href} href={sub.href} onClick={onNavigate}
                 className={`group/item flex gap-4 p-3 transition-colors hover:bg-paper ${isActive(sub.href) ? "bg-paper" : ""}`}>
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center bg-navy text-gold"><Icon name={sub.icon} className="h-5 w-5" /></span>
+                <Icon name={sub.icon} className="mt-0.5 h-6 w-6 shrink-0 text-[#0b1f4b] dark:text-gold" />
                 <span>
                   <span className="block text-sm font-semibold text-navy group-hover/item:text-gold-dark">{sub.label}</span>
                   <span className="mt-0.5 line-clamp-2 text-xs leading-relaxed text-body">{sub.text}</span>

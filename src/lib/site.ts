@@ -2,7 +2,7 @@
 // Empty values are hidden on the site; fill them in and they appear.
 export const SITE_URL = "https://syntrix.lk"; // TODO: confirm primary domain
 export const CONTACT = {
-  email: "", // TODO: official email (contact form sends here)
+  email: "info@syntrixinnovations.com",
   phone: "", // TODO: e.g. "+94 77 123 4567"
   whatsapp: "", // TODO: digits only, e.g. "94771234567"
   location: "Sri Lanka",

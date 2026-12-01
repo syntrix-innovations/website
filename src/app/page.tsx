@@ -10,7 +10,7 @@ export default function Home() {
       {/* Hero */}
       <section className="hero-grid relative [--grid:rgb(11_31_75/0.05)] dark:[--grid:rgb(255_255_255/0.035)] overflow-hidden border-b border-rule bg-white text-navy-900 dark:border-white/10 dark:bg-navy dark:text-white">
         <div className="drift pointer-events-none absolute -right-32 -top-40 h-[40rem] w-[40rem] rounded-full bg-gold/10 blur-3xl" aria-hidden="true" />
-        <div className="pointer-events-none absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-navy/5 blur-3xl dark:bg-[#1b3a6b]/40" aria-hidden="true" />
+        <div className="pointer-events-none absolute -bottom-48 -left-32 h-[28rem] w-[28rem] rounded-full bg-navy/5 blur-3xl dark:bg-white/5" aria-hidden="true" />
         <Container className="relative grid items-center gap-12 py-16 lg:grid-cols-[1.1fr_0.9fr] lg:py-24">
           <div>
             <p className="rise flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-gold-dark dark:text-gold">
