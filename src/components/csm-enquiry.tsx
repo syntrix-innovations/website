@@ -159,7 +159,7 @@ export function CsmEnquiry() {
       {/* Message box above the button. Width: a minimum, then drag the corner handle to widen (resize-x). It is
           pinned to the right, so dir="rtl" puts the handle bottom-left where it can grow; children go back to ltr. */}
       <dialog ref={dialog} aria-label="Contact SYNTRIX" onClose={() => setShown(false)} dir="rtl"
-        className="fixed z-50 m-0 flex-col overflow-hidden bg-[#f6f5f2] p-0 open:flex max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-screen max-sm:max-w-none sm:inset-auto sm:bottom-24 sm:right-5 sm:h-[min(38rem,calc(100dvh-8rem))] sm:w-[24rem] sm:min-w-[20rem] sm:max-w-[calc(100vw-2.5rem)] sm:resize-x sm:rounded-2xl sm:border sm:border-rule sm:shadow-2xl">
+        className="fixed z-50 m-0 flex-col overflow-hidden bg-[#f6f5f2] p-0 open:flex max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-screen max-sm:max-w-none sm:inset-auto sm:bottom-24 sm:right-5 sm:h-[min(38rem,calc(100dvh-8rem))] sm:w-[24rem] lg:w-[50rem] sm:min-w-[20rem] sm:max-w-[calc(100vw-2.5rem)] sm:resize-x sm:rounded-2xl sm:border sm:border-rule sm:shadow-2xl">
         <div dir="ltr" className="flex shrink-0 items-center justify-between gap-3 border-b border-rule bg-navy px-5 py-3 text-white max-sm:pt-[max(0.75rem,env(safe-area-inset-top))]">
           <div>
             <p className="text-sm font-semibold text-white">Contact SYNTRIX</p>
