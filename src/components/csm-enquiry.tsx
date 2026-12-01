@@ -10,7 +10,9 @@ import { CONTACT } from "@/lib/site";
 const CSM_PORTAL = (process.env.NEXT_PUBLIC_CSM_PORTAL || "").replace(/\/$/, "");
 const OPEN_EVENT = "syntrix:open-enquiry";
 
-declare global { interface Window { NexpEmbed?: { scan(): void } } }
+declare global {
+  interface Window { NexpEmbed?: { scan(): void; connect(): { redeemLink(token: string): Promise<unknown> } } }
+}
 
 function loadSdk(): Promise<void> {
   if (window.NexpEmbed) return Promise.resolve();
@@ -113,6 +115,19 @@ export function CsmEnquiry() {
       removeEventListener("pointerdown", retry); removeEventListener("keydown", retry);
     };
   }, [pathname]);
+
+  // Arrived from the emailed sign-in link (/contact/confirm → /contact?signin=…): redeem it, then open the box.
+  useEffect(() => {
+    const url = new URL(location.href);
+    const token = url.searchParams.get("signin");
+    if (!token || !CSM_PORTAL) return;
+    url.searchParams.delete("signin");
+    history.replaceState(null, "", url); // the token is single-use; keep it out of history and shared links
+    loadSdk()
+      .then(() => window.NexpEmbed?.connect().redeemLink(token))
+      .catch(() => {}) // expired or used: the portal just asks them to sign in again
+      .finally(() => { void show(); });
+  }, []);
 
   useEffect(() => {
     const onOpen = () => { void show(); };
