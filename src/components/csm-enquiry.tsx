@@ -62,6 +62,7 @@ export function EnquiryButton() {
 /** The floating "Contact Us" button and its message box, once per page (in the root layout). */
 export function CsmEnquiry() {
   const dialog = useRef<HTMLDialogElement>(null);
+  const fabRef = useRef<HTMLButtonElement>(null);
   const [loaded, setLoaded] = useState(false);
   const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
@@ -105,6 +106,19 @@ export function CsmEnquiry() {
       removeEventListener("pointerdown", retry); removeEventListener("keydown", retry);
     };
   }, [pathname]);
+
+  // Click or tap outside the box hides it (the floating button handles its own toggle; clicks inside the portal
+  // frame never reach this page).
+  useEffect(() => {
+    if (!shown) return;
+    const onDown = (e: PointerEvent) => {
+      const t = e.target as Node;
+      if (dialog.current?.contains(t) || fabRef.current?.contains(t)) return;
+      dialog.current?.close();
+    };
+    addEventListener("pointerdown", onDown);
+    return () => removeEventListener("pointerdown", onDown);
+  }, [shown]);
 
   // Arrived from the emailed sign-in link (/contact/confirm → /contact?token=…): redeem it, then open the box.
   useEffect(() => {
@@ -150,7 +164,7 @@ export function CsmEnquiry() {
   return (
     <>
       {bubble}
-      <button type="button" onClick={() => { setHint(null); return shown ? dialog.current?.close() : show(); }} aria-expanded={shown}
+      <button ref={fabRef} type="button" onClick={() => { setHint(null); return shown ? dialog.current?.close() : show(); }} aria-expanded={shown}
         aria-label={shown ? "Close" : "Contact Us"} title={shown ? "Close" : "Contact Us"} className={`${fab} ${highlight ? "ring-4 ring-gold/40" : ""} ${shown ? "max-sm:hidden" : ""}`}>
         {shown ? <span className="text-3xl leading-none" aria-hidden="true">×</span> : mailIcon}
       </button>
