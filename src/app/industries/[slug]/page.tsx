@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/industries/[slug]
   const { slug } = await params;
   const ind = industries.find((x) => x.slug === slug);
   if (!ind) return {};
-  return { title: `${ind.title} Technology Solutions`, description: ind.text };
+  return { title: `${ind.title} Technology Solutions`, description: ind.text, alternates: { canonical: `/industries/${slug}` } };
 }
 
 export default async function IndustryPage({ params }: PageProps<"/industries/[slug]">) {

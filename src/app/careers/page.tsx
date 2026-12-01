@@ -3,6 +3,7 @@ import { Container, CtaBand, Icon, PageHero, SectionHeading } from "@/components
 import type { IconName } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/careers" },
   title: "Careers",
   description: "Build the future with SYNTRIX. We welcome engineers and technologists passionate about electronics, embedded systems, IoT, software, AI and product development.",
 };

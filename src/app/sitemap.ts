@@ -7,5 +7,7 @@ const routes = [
  "", "/about", "/solutions", "/products", "/products/aquanex", "/products/grownex", "/industries", "/innovation", "/founders", "/careers", "/contact"];
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return routes.map((r) => ({ url: `${SITE_URL}${r}`, priority: r === "" ? 1 : 0.8 }));
+  const lastModified = new Date();
+  const top = ["", "/products", "/products/aquanex", "/products/grownex", "/contact"];
+  return routes.map((r) => ({ url: `${SITE_URL}${r}`, lastModified, changeFrequency: "monthly", priority: r === "" ? 1 : top.includes(r) ? 0.9 : 0.7 }));
 }

@@ -12,7 +12,7 @@ export async function generateMetadata({ params }: PageProps<"/solutions/[slug]"
   const { slug } = await params;
   const c = capabilities.find((x) => x.slug === slug);
   if (!c) return {};
-  return { title: `${c.seoTitle} | Sri Lanka`, description: `${c.intro} ${c.short}` };
+  return { title: `${c.seoTitle} | Sri Lanka`, description: `${c.intro} ${c.short}`, alternates: { canonical: `/solutions/${slug}` } };
 }
 
 export default async function SolutionPage({ params }: PageProps<"/solutions/[slug]">) {

@@ -1,8 +1,10 @@
-import Image from "next/image";
+import type { Metadata } from "next";
 import Link from "next/link";
-import { Button, Container, CtaBand, Eyebrow, Icon, SectionHeading } from "@/components/ui";
+import { Button, Container, CtaBand, Icon, SectionHeading } from "@/components/ui";
 import { HeroCircuit } from "@/components/hero-circuit";
 import { capabilities, founders, industries, process, whySyntrix } from "@/lib/site";
+
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default function Home() {
   return (
@@ -82,33 +84,6 @@ export default function Home() {
                 <span className="absolute bottom-0 left-0 h-0.5 w-0 bg-gold transition-all duration-300 group-hover:w-full" aria-hidden="true" />
               </Link>
             ))}
-          </div>
-        </Container>
-      </section>
-
-      {/* Featured product: AquaNex */}
-      <section className="py-20 lg:py-28">
-        <Container className="grid items-center gap-14 lg:grid-cols-2">
-          <div className="reveal relative">
-            <Image src="/images/platform-overview.jpg" alt="AquaNex platform: field sensors, pump station, cloud platform and dashboard in a paddy field" width={1280} height={720} className="h-auto w-full shadow-2xl" />
-            <div className="absolute -bottom-6 -right-2 hidden bg-navy px-6 py-5 text-white shadow-xl sm:block lg:-right-6">
-              <p className="text-xs uppercase tracking-[0.2em] text-gold">Featured product</p>
-              <p className="mt-1 text-lg font-semibold">AquaNex by SYNTRIX</p>
-            </div>
-          </div>
-          <div className="reveal">
-            <Eyebrow>Introducing AquaNex</Eyebrow>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight text-navy sm:text-4xl">Smarter Water Management. Powered by Intelligence.</h2>
-            <div className="mt-6 space-y-4 text-lg leading-relaxed text-body">
-              <p>AquaNex is an intelligent distributed monitoring and control solution developed by SYNTRIX. It combines field-level monitoring devices, wireless communication and centralized management to bring greater visibility and control to water management operations.</p>
-              <p>Users can monitor water levels, observe connected field devices and receive information remotely through an integrated architecture.</p>
-            </div>
-            <ul className="mt-7 grid gap-3 sm:grid-cols-2">
-              {["Remote water-level monitoring", "Distributed field units", "Centralized master unit", "Alerts & cloud data"].map((f) => (
-                <li key={f} className="flex items-center gap-3 text-navy"><Icon name="check" className="h-5 w-5 text-gold" />{f}</li>
-              ))}
-            </ul>
-            <Button href="/products/aquanex" variant="navy" className="mt-10">Discover AquaNex <Icon name="arrow" className="h-4 w-4" /></Button>
           </div>
         </Container>
       </section>

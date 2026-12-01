@@ -86,6 +86,14 @@ body {
 
 /* ---- Motion: everything below is skipped for people who ask for reduced motion ---- */
 @media (prefers-reduced-motion: no-preference) {
+  /* Contact hint beside the floating button: slides in, then fades out before it is removed */
+  .enquiry-hint { animation: enquiry-hint 7.5s ease both; }
+  @keyframes enquiry-hint {
+    0% { opacity: 0; transform: translateX(12px); }
+    6%, 88% { opacity: 1; transform: none; }
+    100% { opacity: 0; }
+  }
+
   /* Entrance on load; stagger with style="animation-delay" */
   .rise {
     animation: rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;

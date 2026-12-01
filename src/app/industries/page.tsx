@@ -4,6 +4,7 @@ import { Container, CtaBand, Icon, PageHero } from "@/components/ui";
 import { industries } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/industries" },
   title: "Industries We Serve",
   description: "SYNTRIX technology for agriculture and agritech, industry and manufacturing, infrastructure and utilities, commercial enterprises and environmental monitoring.",
 };

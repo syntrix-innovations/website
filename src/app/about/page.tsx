@@ -3,6 +3,7 @@ import { Container, CtaBand, Eyebrow, PageHero } from "@/components/ui";
 import { founders } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "About Us",
   description: "SYNTRIX (PVT) LTD is a Sri Lankan technology and innovation company bringing together engineering, electronics, software and innovative thinking.",
 };

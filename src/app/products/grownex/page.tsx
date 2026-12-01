@@ -6,6 +6,7 @@ import { Icon } from "@/components/ui";
 import type { IconName } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/products/grownex" },
   title: "GrowNex | Intelligent Greenhouse Automation",
   description:
     "GrowNex by SYNTRIX is a modular greenhouse controller: it watches air, soil and water, and runs fans, roof vents, misting and irrigation automatically, with alerts on your phone.",

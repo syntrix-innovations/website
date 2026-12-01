@@ -1,9 +1,10 @@
 // Company details still marked "to be confirmed" in the brief.
 // Empty values are hidden on the site; fill them in and they appear.
-export const SITE_URL = "https://syntrix.lk"; // TODO: confirm primary domain
+// Primary address for canonical links, sitemap and robots. syntrix.lk should redirect here.
+export const SITE_URL = "https://syntrixinnovations.com";
 export const CONTACT = {
   email: "info@syntrixinnovations.com",
-  phone: "", // TODO: e.g. "+94 77 123 4567"
+  phone: "+94 77 378 0862",
   whatsapp: "", // TODO: digits only, e.g. "94771234567"
   location: "Sri Lanka",
   linkedin: "",
@@ -288,20 +289,6 @@ export const founders = [
       "Passionate about technology-driven innovation, he focuses on transforming complex challenges into practical, intelligent and scalable solutions that create lasting value.",
     ],
   },
-];
-
-export const interestAreas = [
-  "AquaNex / Smart Water Management",
-  "Electronics & Embedded Systems",
-  "IoT & Connected Technologies",
-  "Software, ERP & Digital Solutions",
-  "Automation & Smart Systems",
-  "Research & Product Development",
-  "Technology Consulting",
-  "Partnership / Distribution",
-  "Investment Opportunity",
-  "Careers",
-  "Other",
 ];
 
 export const products: {

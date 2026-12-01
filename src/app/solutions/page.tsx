@@ -4,6 +4,7 @@ import { Container, CtaBand, Icon, PageHero } from "@/components/ui";
 import { capabilities } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/solutions" },
   title: "What We Do | Electronics, IoT, Software & Automation",
   description:
     "Electronics and embedded engineering, IoT development, ERP and enterprise software, automation, product R&D and technology consulting from SYNTRIX, Sri Lanka.",

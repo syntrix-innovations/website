@@ -7,6 +7,7 @@ import { AquaNexDashboard } from "@/components/aquanex-dashboard";
 import { AquaNexExplode, AquaNexSpin } from "@/components/aquanex-explode";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/products/aquanex" },
   title: "AquaNex | Intelligent Water Monitoring & Management",
   description:
     "AquaNex by SYNTRIX brings visibility and control to agricultural water: field monitoring units, a central master unit and remote access from your phone or computer.",

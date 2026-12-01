@@ -3,6 +3,7 @@ import { Container, CtaBand, Eyebrow, PageHero } from "@/components/ui";
 import { founders } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/founders" },
   title: "About the Founders",
   description: "The minds behind SYNTRIX: complementary expertise in electronics engineering, software and product development.",
 };

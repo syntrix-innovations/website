@@ -3,6 +3,7 @@ import { Button, Container, CtaBand, Eyebrow, Icon, PageHero, SectionHeading } f
 import { process } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/innovation" },
   title: "Innovation & R&D",
   description: "How SYNTRIX turns ideas into real-world technology: identify, explore, engineer, prototype, validate, develop and scale.",
 };

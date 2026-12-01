@@ -65,8 +65,8 @@ export function Header() {
     <header onClick={toTop} className="sticky top-0 z-50 border-b border-rule bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-18 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
         <Link href="/" aria-label="SYNTRIX home" className="shrink-0" onClick={closeAll}>
-          <Image src="/logo/syntrix-logo-light.svg" alt="SYNTRIX" width={1600} height={280} priority className="h-8 w-auto dark:hidden" />
-          <Image src="/logo/syntrix-logo-dark.svg" alt="SYNTRIX" width={1600} height={280} priority className="hidden h-8 w-auto dark:block" />
+          <Image src="/logo/syntrix-logo-light.svg" alt="SYNTRIX" width={1600} height={280} loading="eager" className="h-8 w-auto dark:hidden" />
+          <Image src="/logo/syntrix-logo-dark.svg" alt="SYNTRIX" width={1600} height={280} loading="eager" className="hidden h-8 w-auto dark:block" />
         </Link>
 
         <nav key={closeKey} className="hidden h-full items-center gap-1 xl:flex" aria-label="Main">

@@ -6,6 +6,7 @@ import { GreenhouseIso } from "@/components/greenhouse-iso";
 import { products, type IconName } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/products" },
   title: "Products & Solutions",
   description: "Technology products developed by SYNTRIX, including AquaNex for water monitoring and GrowNex for greenhouse automation.",
 };

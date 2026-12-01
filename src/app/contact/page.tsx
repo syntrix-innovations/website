@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import { ContactForm } from "@/components/contact-form";
+import { EnquiryButton } from "@/components/csm-enquiry";
 import { Container, Icon, PageHero } from "@/components/ui";
 import { CONTACT, TAGLINE, type IconName } from "@/lib/site";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact Us",
   description: "Contact SYNTRIX for business enquiries, custom engineering, IoT, software and automation projects, partnerships and distribution.",
 };
@@ -12,6 +13,13 @@ const enquiryTypes: { icon: IconName; title: string; text: string }[] = [
   { icon: "building", title: "Business Enquiries", text: "General business enquiries, product information, partnerships and commercial opportunities." },
   { icon: "wrench", title: "Technical & Project Enquiries", text: "Custom engineering, electronics, IoT, software development and automation projects." },
   { icon: "handshake", title: "Partnerships & Distribution", text: "Interested in collaborating with SYNTRIX or distributing our products? We welcome enquiries from potential partners." },
+];
+
+// How an enquiry runs in the NEXP support portal.
+const enquirySteps = [
+  { title: "Enter your email", text: "Open the secure link we send. No password needed." },
+  { title: "Describe your enquiry", text: "Sales, general question, information or support." },
+  { title: "Follow our reply", text: "All replies appear in the same conversation." },
 ];
 
 export default function ContactPage() {
@@ -59,9 +67,20 @@ export default function ContactPage() {
             <p className="mt-12 border-t border-rule pt-8 text-lg font-medium text-navy">SYNTRIX — {TAGLINE}</p>
           </div>
           <div className="bg-white p-6 shadow-sm sm:p-10">
-            <h2 className="text-2xl font-semibold text-navy">Business Enquiry Form</h2>
-            <p className="mt-2 text-body">Tell us a little about your enquiry and we’ll get back to you.</p>
-            <ContactForm />
+            <h2 className="text-2xl font-semibold text-navy">Send Us an Enquiry</h2>
+            <p className="mt-2 text-body">Your enquiry goes straight to our team, with a reference number and one place to follow our reply.</p>
+            <ol className="mt-8 space-y-5">
+              {enquirySteps.map((step, i) => (
+                <li key={step.title} className="flex gap-4">
+                  <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-gold text-sm font-semibold text-gold-dark">{i + 1}</span>
+                  <div>
+                    <p className="font-semibold text-navy">{step.title}</p>
+                    <p className="mt-1 text-sm leading-relaxed text-body">{step.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <EnquiryButton />
           </div>
         </Container>
       </section>
