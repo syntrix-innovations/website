@@ -161,7 +161,7 @@ export default function Home() {
         <Container>
           <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
             <div className="reveal">
-              <SectionHeading eyebrow="Innovation & R&D" title="From Ideas to Real-World Technology." text="Innovation is at the heart of SYNTRIX. The best solutions come from understanding the problem, exploring possibilities and applying engineering knowledge to create something meaningful." />
+              <SectionHeading eyebrow="Innovation & R&D" title="From Ideas to Real-World Technology." text="Innovation is at the heart of SYNTRIX. The best solutions come from understanding the problem, exploring possibilities and applying engineering knowledge to deliver practical results." />
               <Button href="/innovation" variant="navy" className="mt-9">Our Approach <Icon name="arrow" className="h-4 w-4" /></Button>
             </div>
             <ol className="grid gap-px bg-rule sm:grid-cols-2 lg:grid-cols-3">

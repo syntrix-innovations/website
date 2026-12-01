@@ -57,7 +57,7 @@ export default function CareersPage() {
         </Container>
       </section>
 
-      <CtaBand title="Have the Passion to Create Something Meaningful?" text="Send us your profile. Choose “Careers” as your area of interest and tell us what you’d like to build." label="Join Our Team" />
+      <CtaBand title="Interested in a Career at SYNTRIX?" text="Send us your profile. Choose “Careers” as your area of interest and tell us about your experience and interests." label="Join Our Team" />
     </>
   );
 }

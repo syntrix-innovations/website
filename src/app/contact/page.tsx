@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 const enquiryTypes: { icon: IconName; title: string; text: string }[] = [
   { icon: "building", title: "Business Enquiries", text: "General business enquiries, product information, partnerships and commercial opportunities." },
   { icon: "wrench", title: "Technical & Project Enquiries", text: "Custom engineering, electronics, IoT, software development and automation projects." },
-  { icon: "handshake", title: "Partnerships & Distribution", text: "Interested in collaborating with SYNTRIX or distributing our products? Let’s explore the possibilities." },
+  { icon: "handshake", title: "Partnerships & Distribution", text: "Interested in collaborating with SYNTRIX or distributing our products? We welcome enquiries from potential partners." },
 ];
 
 export default function ContactPage() {
@@ -23,7 +23,7 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHero eyebrow="Contact Us" title="Let’s Build Something Meaningful."
+      <PageHero eyebrow="Contact Us" title="Get in Touch with SYNTRIX."
         text="Have a business challenge, an innovative idea or a project that requires engineering expertise? Whether you are interested in our products, exploring a technology partnership or looking to develop a custom solution, our team is ready to start a conversation." />
 
       <section className="border-b border-rule">

@@ -109,8 +109,8 @@ export function PageHero({ eyebrow, title, text, children }: {
 }
 
 export function CtaBand({
-  title = "Have an Idea? Let’s Engineer It Together.",
-  text = "Whether you are a business looking for a technology solution, an organisation exploring automation or an individual with an innovative idea, we would love to hear from you. Let’s turn possibilities into reality.",
+  title = "Discuss Your Requirements with Our Team.",
+  text = "Whether you are a business looking for a technology solution, an organisation exploring automation or an individual with an innovative idea, our engineering team is ready to help you define and deliver the right solution.",
   label = "Start a Conversation",
   href = "/contact",
 }: { title?: string; text?: string; label?: string; href?: string }) {

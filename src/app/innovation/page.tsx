@@ -15,9 +15,9 @@ export default function InnovationPage() {
 
       <section className="py-20 lg:py-28">
         <Container className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-          <SectionHeading eyebrow="Our philosophy" title="Understand the problem. Explore the possibilities. Engineer something meaningful." />
+          <SectionHeading eyebrow="Our philosophy" title="Understand the problem. Explore the possibilities. Engineer the right solution." />
           <p className="text-lg leading-relaxed text-body">
-            We believe that the best solutions are developed by understanding the problem, exploring possibilities and applying engineering knowledge to create something meaningful. Every product we build, including AquaNex, follows the same disciplined path from first idea to deployable technology.
+            We believe that the best solutions are developed by understanding the problem, exploring possibilities and applying engineering knowledge to deliver practical results. Every product we build, including AquaNex, follows the same disciplined path from first idea to deployable technology.
           </p>
         </Container>
       </section>
