@@ -20,7 +20,7 @@ export default function IndustriesPage() {
             {industries.map((ind, i) => (
               <Link key={ind.slug} href={`/industries/${ind.slug}`} className="group flex flex-col bg-white p-8 transition-colors hover:bg-paper lg:p-12">
                 <div className="flex items-center justify-between">
-                  <span className="flex h-14 w-14 items-center justify-center bg-navy text-gold"><Icon name={ind.icon} className="h-7 w-7" /></span>
+                  <Icon name={ind.icon} className="h-9 w-9 shrink-0 text-gold" />
                   <span className="text-sm font-semibold text-navy/25">0{i + 1}</span>
                 </div>
                 <h2 className="mt-8 text-2xl font-semibold text-navy group-hover:text-gold-dark">{ind.title}</h2>

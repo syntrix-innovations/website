@@ -1,7 +1,7 @@
 "use client";
 
 // Enquiries go to nexp CSM through the CSM portal's JS SDK (nexp-v2 docs/public-portal.md, docs/support-portal.md):
-// the visitor proves their email with a sign-in link, then the enquiry is filed as a CSM case.
+// the visitor signs in through the portal's pop-up, then the enquiry is filed as a CSM case.
 // Unset NEXT_PUBLIC_CSM_PORTAL = the form falls back to email.
 
 export const CSM_PORTAL = (process.env.NEXT_PUBLIC_CSM_PORTAL || "").replace(/\/$/, "");
@@ -10,6 +10,8 @@ export interface NexpUser { name?: string; email?: string }
 interface NexpConnection {
   ready: Promise<{ user: NexpUser | null; signin: boolean; link?: boolean; functions: string[] }>;
   call<T = unknown>(fn: string, params?: Record<string, unknown>): Promise<T>;
+  user: NexpUser | null;
+  signIn(): Promise<NexpUser | null>;
   requestLink(email: string): Promise<void>;
   redeemLink(token: string): Promise<NexpUser | null>;
 }

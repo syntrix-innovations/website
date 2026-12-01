@@ -21,23 +21,13 @@ export default function FoundersPage() {
 
           <div className="mt-16 space-y-8">
             {founders.map((f) => (
-              <article key={f.number} className="grid border border-rule lg:grid-cols-[20rem_1fr]">
-                {/* Placeholder until approved founder photographs are supplied */}
-                <div className="hero-grid flex flex-col justify-between bg-navy p-8 text-white">
-                  <span className="text-7xl font-semibold text-gold/90">{f.number}</span>
-                  <div className="mt-10">
-                    <p className="text-xs uppercase tracking-[0.2em] text-gold">Founder {f.number}</p>
-                    <p className="mt-2 text-xl font-semibold">{f.role}</p>
-                  </div>
-                </div>
-                <div className="p-8 lg:p-12">
-                  <div className="flex flex-wrap gap-3">
-                    <span className="bg-paper px-3 py-1.5 text-sm font-medium text-navy">{f.credential}</span>
-                    <span className="bg-paper px-3 py-1.5 text-sm font-medium text-navy">{f.experience}</span>
-                  </div>
-                  <div className="mt-6 space-y-4 text-lg leading-relaxed text-body">
-                    {f.bio.map((para) => <p key={para}>{para}</p>)}
-                  </div>
+              <article key={f.number} className="border-t border-rule pt-8">
+                <p className="text-xs uppercase tracking-[0.2em] text-gold">{f.title}</p>
+                <h2 className="mt-2 text-2xl font-semibold text-navy">{f.name || f.role}</h2>
+                {f.name && <p className="mt-1 font-medium text-navy">{f.role}</p>}
+                <p className="mt-3 text-sm text-body">{f.credential} · {f.experience}</p>
+                <div className="mt-5 max-w-3xl space-y-4 text-lg leading-relaxed text-body">
+                  {f.bio.map((para) => <p key={para}>{para}</p>)}
                 </div>
               </article>
             ))}

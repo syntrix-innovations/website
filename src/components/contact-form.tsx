@@ -10,7 +10,6 @@ const label = "block text-sm font-medium text-navy";
 type State =
   | { kind: "idle" }
   | { kind: "sending" }
-  | { kind: "check-email"; email: string }
   | { kind: "done"; number: string }
   | { kind: "error" };
 
@@ -39,33 +38,14 @@ export function ContactForm() {
     setState({ kind: "sending" });
     try {
       const c = await csm();
-      const { user } = await c.ready;
-      // Already verified as this email in this browser: file it straight away.
-      if (user?.email && user.email.toLowerCase() === e.email.toLowerCase()) {
-        setState({ kind: "done", number: await fileEnquiry(e) });
-        return;
-      }
+      // Not signed in yet: the portal's sign-in pop-up. The enquiry is kept in case they pick the emailed link there.
       pending.save(e);
-      await c.requestLink(e.email);
-      setState({ kind: "check-email", email: e.email });
-    } catch {
-      setState({ kind: "error" });
+      if (!c.user) await c.signIn();
+      setState({ kind: "done", number: await fileEnquiry(e) });
+      pending.clear();
+    } catch (err) {
+      setState(err instanceof Error && err.message === "Sign-in cancelled" ? { kind: "idle" } : { kind: "error" });
     }
-  }
-
-  if (state.kind === "check-email") {
-    return (
-      <div className="mt-8 border-l-2 border-gold bg-paper p-6" role="status">
-        <p className="text-lg font-semibold text-navy">Check your inbox to confirm your enquiry</p>
-        <p className="mt-2 text-body">
-          We’ve sent a confirmation link to <strong className="text-navy">{state.email}</strong>. Open it in this browser and
-          your enquiry will be sent to our team. The link is valid for 15 minutes.
-        </p>
-        <button type="button" onClick={() => setState({ kind: "idle" })} className="mt-4 text-sm font-semibold text-navy underline decoration-gold underline-offset-4">
-          Use a different email
-        </button>
-      </div>
-    );
   }
 
   if (state.kind === "done") {
@@ -121,7 +101,7 @@ export function ContactForm() {
           </p>
         )}
         {CSM_PORTAL && state.kind !== "error" && (
-          <p className="text-xs text-body">We’ll email you a link to confirm your address before your enquiry is sent.</p>
+          <p className="text-xs text-body">You’ll be asked to sign in or create an account before your enquiry is sent.</p>
         )}
       </div>
     </form>

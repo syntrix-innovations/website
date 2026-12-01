@@ -264,6 +264,8 @@ export const whySyntrix: { icon: IconName; title: string; text: string }[] = [
 export const founders = [
   {
     number: "01",
+    name: "Shankar Shenthuran",
+    title: "Founder",
     role: "Engineering & Product Development",
     credential: "Electronics & Electrical Engineering, University of Birmingham, England",
     experience: "15 years of corporate experience",
@@ -275,11 +277,13 @@ export const founders = [
   },
   {
     number: "02",
+    name: "K.D. Rathnayaka",
+    title: "Co-Founder",
     role: "Software & Technology Development",
     credential: "Computer Engineering, University of Peradeniya, Sri Lanka",
-    experience: "6+ years of industry experience",
+    experience: "10+ years of industry experience",
     bio: [
-      "A Computer Engineering graduate from the University of Peradeniya, Sri Lanka, with over six years of industry experience.",
+      "A Computer Engineering graduate from the University of Peradeniya, Sri Lanka, with over ten years of industry experience.",
       "Combines a strong engineering foundation with expertise in software architecture, enterprise solutions and product development, alongside knowledge of embedded systems and hardware integration.",
       "Passionate about technology-driven innovation, he focuses on transforming complex challenges into practical, intelligent and scalable solutions that create lasting value.",
     ],
@@ -305,6 +309,15 @@ export const products: {
   image?: string; highlights: string[];
 }[] = [
   {
+    slug: "grownex",
+    icon: "plant",
+    name: "GrowNex",
+    tagline: "Intelligent Greenhouse Automation",
+    text: "A modular greenhouse controller that watches the climate, soil and water, and runs fans, vents, misting and irrigation for you.",
+    href: "/products/grownex",
+    highlights: ["Climate, soil & water sensing", "Mist & valve control", "Modular: add what you need", "Rules, schedules & alerts"],
+  },
+  {
     slug: "aquanex",
     icon: "drop",
     name: "AquaNex",
@@ -313,15 +326,6 @@ export const products: {
     href: "/products/aquanex",
     image: "/images/platform-overview.jpg",
     highlights: ["Remote water-level monitoring", "Distributed field units", "Centralized master unit", "Alerts & cloud data"],
-  },
-  {
-    slug: "grownex",
-    icon: "plant",
-    name: "GrowNex",
-    tagline: "Intelligent Greenhouse Automation",
-    text: "A modular greenhouse controller that watches the climate, soil and water, and runs fans, vents, misting and irrigation for you.",
-    href: "/products/grownex",
-    highlights: ["Climate, soil & water sensing", "Mist & valve control", "Modular: add what you need", "Rules, schedules & alerts"],
   },
 ];
 
@@ -352,15 +356,5 @@ export const mainNav: NavItem[] = [
       items: products.map((p) => ({ href: p.href, label: p.name, text: p.tagline, icon: p.icon })),
     },
   },
-  {
-    href: "/industries",
-    label: "Industries",
-    menu: {
-      title: "Industries we serve",
-      overview: "All industries",
-      items: industries.map((i) => ({ href: `/industries/${i.slug}`, label: i.title, text: i.text, icon: i.icon })),
-    },
-  },
-  { href: "/innovation", label: "Innovation" },
   { href: "/contact", label: "Contact" },
 ];

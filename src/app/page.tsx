@@ -145,7 +145,7 @@ export default function Home() {
           <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {industries.map((ind) => (
               <Link key={ind.slug} href={`/industries/${ind.slug}`} className="reveal group flex gap-5 border border-rule p-6 transition-all hover:-translate-y-1 hover:border-gold hover:shadow-lg">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center bg-navy text-gold"><Icon name={ind.icon} /></div>
+                <Icon name={ind.icon} className="h-8 w-8 shrink-0 text-gold" />
                 <div>
                   <h3 className="font-semibold text-navy group-hover:text-gold-dark">{ind.title}</h3>
                   <p className="mt-2 text-sm leading-relaxed text-body">{ind.text}</p>
@@ -184,7 +184,7 @@ export default function Home() {
           <div className="mx-auto mt-14 grid max-w-5xl gap-6 md:grid-cols-2">
             {founders.map((f) => (
               <div key={f.number} className="reveal border-t-2 border-gold bg-paper p-8 transition-shadow hover:shadow-lg">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">Founder {f.number}</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-gold">{f.title}</p>
                 <h3 className="mt-3 text-xl font-semibold text-navy">{f.role}</h3>
                 <p className="mt-4 text-sm font-medium text-navy">{f.credential}</p>
                 <p className="text-sm text-body">{f.experience}</p>
