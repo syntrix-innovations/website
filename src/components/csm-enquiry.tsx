@@ -11,7 +11,7 @@ const CSM_PORTAL = (process.env.NEXT_PUBLIC_CSM_PORTAL || "").replace(/\/$/, "")
 const OPEN_EVENT = "syntrix:open-enquiry";
 
 declare global {
-  interface Window { NexpEmbed?: { scan(): void; connect(): { redeemLink(token: string): Promise<unknown> } } }
+  interface Window { NexpEmbed?: { connect(): { redeemLink(token: string): Promise<unknown> } } }
 }
 
 function loadSdk(): Promise<void> {
@@ -62,9 +62,8 @@ export function EnquiryButton() {
 /** The floating "Contact Us" button and its message box, once per page (in the root layout). */
 export function CsmEnquiry() {
   const dialog = useRef<HTMLDialogElement>(null);
-  const [failed, setFailed] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const host = useRef<HTMLDivElement>(null);
+  const [mounted, setMounted] = useState(false);
   const [shown, setShown] = useState(false);
   const [hint, setHint] = useState<Hint | null>(null);
   const pathname = usePathname();
@@ -76,16 +75,7 @@ export function CsmEnquiry() {
     setShown(true);
     setHint(null);
     try { sessionStorage.setItem("syntrix.hints", JSON.stringify(["opened"])); } catch {}
-    try {
-      await loadSdk();
-      window.NexpEmbed?.scan(); // mounts the portal into the [data-nexp-page] host once
-      // Loading state until the portal frame has loaded.
-      const frame = host.current?.querySelector("iframe");
-      if (frame) frame.addEventListener("load", () => setLoaded(true), { once: true });
-      else setLoaded(true);
-    } catch {
-      setFailed(true);
-    }
+    setMounted(true); // the portal frame loads on first open and then stays
   }
 
   // A short note beside the button, a pop sound and a pulse, then it fades away. Once per page, at most 3 times a
@@ -161,49 +151,48 @@ export function CsmEnquiry() {
     <>
       {bubble}
       <button type="button" onClick={() => { setHint(null); return shown ? dialog.current?.close() : show(); }} aria-expanded={shown}
-        aria-label={shown ? "Close" : "Contact Us"} title={shown ? "Close" : "Contact Us"} className={`${fab} ${highlight ? "ring-4 ring-gold/40" : ""}`}>
+        aria-label={shown ? "Close" : "Contact Us"} title={shown ? "Close" : "Contact Us"} className={`${fab} ${highlight ? "ring-4 ring-gold/40" : ""} ${shown ? "max-sm:hidden" : ""}`}>
         {shown ? <span className="text-3xl leading-none" aria-hidden="true">×</span> : mailIcon}
       </button>
-      {shown && <span aria-hidden="true" className="fixed bottom-[5.5rem] right-[2.5rem] z-[51] h-4 w-4 rotate-45 border-b border-r border-rule bg-paper" />}
+      {shown && <span aria-hidden="true" className="fixed bottom-[5.5rem] right-[2.5rem] z-[51] h-4 w-4 rotate-45 border-b border-r border-black/10 bg-[#f6f5f2] max-sm:hidden" />}
 
       {/* Message box above the button. Width: a minimum, then drag the corner handle to widen (resize-x). It is
           pinned to the right, so dir="rtl" puts the handle bottom-left where it can grow; children go back to ltr. */}
       <dialog ref={dialog} aria-label="Contact SYNTRIX" onClose={() => setShown(false)} dir="rtl"
-        className="fixed inset-auto bottom-24 right-5 z-50 m-0 h-[min(38rem,calc(100dvh-8rem))] w-[min(24rem,calc(100vw-2.5rem))] min-w-[min(20rem,calc(100vw-2.5rem))] max-w-[calc(100vw-2.5rem)] resize-x flex-col overflow-hidden rounded-2xl border border-rule bg-white p-0 shadow-2xl open:flex">
-        <div dir="ltr" className="flex shrink-0 items-center justify-between border-b border-rule bg-navy px-5 py-3 text-white">
+        className="fixed z-50 m-0 flex-col overflow-hidden bg-[#f6f5f2] p-0 open:flex max-sm:inset-0 max-sm:h-dvh max-sm:max-h-none max-sm:w-screen max-sm:max-w-none sm:inset-auto sm:bottom-24 sm:right-5 sm:h-[min(38rem,calc(100dvh-8rem))] sm:w-[24rem] sm:min-w-[20rem] sm:max-w-[calc(100vw-2.5rem)] sm:resize-x sm:rounded-2xl sm:border sm:border-rule sm:shadow-2xl">
+        <div dir="ltr" className="flex shrink-0 items-center justify-between gap-3 border-b border-rule bg-navy px-5 py-3 text-white max-sm:pt-[max(0.75rem,env(safe-area-inset-top))]">
           <div>
             <p className="text-sm font-semibold text-white">Contact SYNTRIX</p>
             <p className="text-xs text-white/70">Send us an enquiry and follow our reply here.</p>
           </div>
-          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close" className="p-1 text-2xl leading-none text-white/70 hover:text-white">×</button>
+          <button type="button" onClick={() => dialog.current?.close()} aria-label="Close" className="-mr-2 flex h-10 w-10 shrink-0 items-center justify-center rounded-full text-3xl leading-none text-white/80 hover:bg-white/10 hover:text-white">×</button>
         </div>
-        <div dir="ltr" className="relative min-h-0 flex-1 overflow-y-auto">
-          {!loaded && !failed && (
-            <div className="absolute inset-0 z-10 flex flex-col gap-4 bg-white p-6" role="status" aria-label="Loading">
-              <div className="h-6 w-28 animate-pulse rounded-md bg-rule" />
+        {/* The portal in its panel mode (&panel=1): it fills the box, scrolls its own content and keeps the
+            "Signed in as … · Sign out" line at its bottom. Background = the portal page colour, light in both themes. */}
+        <div dir="ltr" className="relative min-h-0 flex-1 bg-[#f6f5f2]">
+          {!loaded && (
+            <div className="absolute inset-0 z-10 flex flex-col gap-4 bg-[#f6f5f2] p-6" role="status" aria-label="Loading">
+              <div className="h-6 w-28 animate-pulse rounded-md bg-black/10" />
               <div className="space-y-2">
-                <div className="h-3 w-full animate-pulse rounded bg-rule" />
-                <div className="h-3 w-4/5 animate-pulse rounded bg-rule" />
+                <div className="h-3 w-full animate-pulse rounded bg-black/10" />
+                <div className="h-3 w-4/5 animate-pulse rounded bg-black/10" />
               </div>
-              <div className="mt-2 h-3 w-16 animate-pulse rounded bg-rule" />
-              <div className="h-11 w-full animate-pulse rounded-xl bg-rule" />
+              <div className="mt-2 h-3 w-16 animate-pulse rounded bg-black/10" />
+              <div className="h-11 w-full animate-pulse rounded-xl bg-black/10" />
               <div className="h-11 w-full animate-pulse rounded-xl bg-gold/30" />
-              <p className="mt-auto flex items-center justify-center gap-2 text-xs text-body">
+              <p className="mt-auto flex items-center justify-center gap-2 text-xs text-[#6b6b6b]">
                 <span className="h-4 w-4 animate-spin rounded-full border-2 border-gold border-t-transparent" aria-hidden="true" />
                 Connecting to our support portal…
               </p>
             </div>
           )}
-          {failed ? (
-            <p className="p-8 text-body" role="alert">
-              The enquiry form couldn’t load right now.{CONTACT.email ? <> Please email <a className="underline" href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>.</> : null}
-            </p>
-          ) : (
-            <div ref={host} className={`transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`} data-nexp-page="" data-nexp-title="SYNTRIX enquiries" data-nexp-min-height="460" />
+          {mounted && (
+            <iframe src={`${CSM_PORTAL}?embed=1&panel=1`} title="SYNTRIX enquiries" allow="clipboard-write" onLoad={() => setLoaded(true)}
+              className={`absolute inset-0 h-full w-full border-0 transition-opacity duration-300 ${loaded ? "opacity-100" : "opacity-0"}`} />
           )}
         </div>
         <a dir="ltr" href="https://nexp.dev" target="_blank" rel="noopener noreferrer"
-          className="shrink-0 border-t border-rule bg-paper py-2 text-center text-xs text-body hover:text-navy">
+          className="shrink-0 border-t border-black/10 bg-[#f6f5f2] py-1.5 text-center text-[11px] text-[#6b6b6b] hover:text-black">
           Powered by <span className="font-semibold">NEXP</span>
         </a>
       </dialog>
