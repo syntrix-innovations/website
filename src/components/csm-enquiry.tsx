@@ -116,12 +116,12 @@ export function CsmEnquiry() {
     };
   }, [pathname]);
 
-  // Arrived from the emailed sign-in link (/contact/confirm → /contact?signin=…): redeem it, then open the box.
+  // Arrived from the emailed sign-in link (/contact/confirm → /contact?token=…): redeem it, then open the box.
   useEffect(() => {
     const url = new URL(location.href);
-    const token = url.searchParams.get("signin");
+    const token = url.searchParams.get("token");
     if (!token || !CSM_PORTAL) return;
-    url.searchParams.delete("signin");
+    url.searchParams.delete("token");
     history.replaceState(null, "", url); // the token is single-use; keep it out of history and shared links
     loadSdk()
       .then(() => window.NexpEmbed?.connect().redeemLink(token))
