@@ -6,7 +6,7 @@ export const CONTACT = {
   email: "info@syntrixinnovations.com",
   phone: "+94 77 378 0862",
   whatsapp: "", // TODO: digits only, e.g. "94771234567"
-  location: "Sri Lanka",
+  location: "Park Rd, Colombo 05, Sri Lanka",
   linkedin: "",
   facebook: "",
   instagram: "",

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Container, CtaBand, Eyebrow, PageHero } from "@/components/ui";
+import Link from "next/link";
+import { Container, CtaBand, Eyebrow, Icon, PageHero } from "@/components/ui";
 import { founders } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -55,6 +56,9 @@ export default function AboutPage() {
                 </div>
               ))}
             </div>
+            <Link href="/founders" className="inline-flex items-center gap-2 text-base font-semibold text-navy underline decoration-gold decoration-2 underline-offset-8 hover:text-gold-dark">
+              Learn more <Icon name="arrow" className="h-4 w-4" />
+            </Link>
           </Block>
         </Container>
       </section>

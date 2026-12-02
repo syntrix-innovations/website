@@ -160,7 +160,7 @@ export function Footer() {
       </Container>
       <div className="border-t border-white/10">
         <Container className="flex flex-col gap-3 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
-          <p>© 2026 SYNTRIX (PVT) LTD. All Rights Reserved.</p>
+          <p>© 2026 SYNTRIX INNOVATIONS (PVT) LTD. All Rights Reserved.</p>
           <p className="flex gap-4">
             <Link href="/privacy" className="hover:text-gold">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-gold">Terms &amp; Conditions</Link>

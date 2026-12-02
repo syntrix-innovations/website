@@ -55,7 +55,7 @@ const orgJsonLd = {
   logo: `${SITE_URL}/logo/syntrix-logo-light.svg`,
   email: CONTACT.email,
   telephone: CONTACT.phone.replace(/\s/g, ""),
-  address: { "@type": "PostalAddress", addressCountry: "LK" },
+  address: { "@type": "PostalAddress", streetAddress: "Park Rd", addressLocality: "Colombo 05", addressCountry: "LK" },
   founder: founders.map((f) => ({ "@type": "Person", name: f.name, jobTitle: f.title })),
   contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", email: CONTACT.email, telephone: CONTACT.phone.replace(/\s/g, ""), areaServed: "LK", availableLanguage: ["en"] }],
   sameAs: [CONTACT.linkedin, CONTACT.facebook, CONTACT.instagram].filter(Boolean),

@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Button, Container, CtaBand, Eyebrow, Icon, PageHero, SectionHeading } from "@/components/ui";
 import { GreenhouseIso } from "@/components/greenhouse-iso";
+import { AquaNexSpin } from "@/components/aquanex-explode";
 import { products, type IconName } from "@/lib/site";
 
 export const metadata: Metadata = {
@@ -32,8 +33,10 @@ export default function ProductsPage() {
           <div className="mt-14 space-y-10">
             {products.map((p, i) => (
               <article key={p.slug} className="grid overflow-hidden border border-rule lg:grid-cols-2">
-                <Link href={p.href} className={`relative block min-h-72 ${p.image ? "" : "flex items-center bg-mist p-6"} ${i % 2 ? "lg:order-2" : ""}`}>
-                  {p.image
+                <Link href={p.href} className={`relative block min-h-72 ${p.slug === "aquanex" ? "bg-[radial-gradient(closest-side,var(--color-mint),transparent)] max-lg:aspect-square" : p.image ? "" : "flex items-center bg-mist p-6"} ${i % 2 ? "lg:order-2" : ""}`}>
+                  {p.slug === "aquanex"
+                    ? <AquaNexSpin />
+                    : p.image
                     ? <Image src={p.image} alt={`${p.name} overview`} fill sizes="(min-width: 1024px) 50vw, 100vw" className="object-cover" />
                     : <GreenhouseIso scene="overview" />}
                 </Link>
