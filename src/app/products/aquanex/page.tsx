@@ -2,15 +2,14 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { AquaNexIso, IsoSteps } from "@/components/aquanex-iso";
-import { AwdGauge } from "@/components/awd-gauge";
 import { AquaNexDashboard } from "@/components/aquanex-dashboard";
 import { AquaNexExplode, AquaNexSpin } from "@/components/aquanex-explode";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/products/aquanex" },
-  title: "AquaNex | Intelligent Water Monitoring & Management",
+  title: "AquaNex | Intelligent Water Management System",
   description:
-    "AquaNex by SYNTRIX brings visibility and control to agricultural water: field monitoring units, a central master unit and remote access from your phone or computer.",
+    "AquaNex by SYNTRIX is an intelligent water management system: smart water-level sensors, a wireless field network, a central master unit and remote access with alerts from your phone or computer.",
 };
 
 // Stroke icons, 24x24 viewBox.
@@ -65,10 +64,10 @@ const pillars = [
   { icon: "leaf", title: "Smarter resource management", text: "Use water when and where it is needed." },
 ] as const;
 
-const awdSteps = [
-  { title: "Flood", reading: "Flooded", tone: "bg-sky-100 text-sky-800", text: "The field is irrigated to a shallow standing water level." },
-  { title: "Let it dry", reading: "Drying", tone: "bg-mint text-brand-dark", text: "Water soaks in and drops below the soil surface. Roots grow deeper and the soil breathes." },
-  { title: "Re-flood on time", reading: "Irrigate now", tone: "bg-amber-100 text-amber-800", text: "When the field has dried enough, AquaNex lets you know it's time to irrigate again." },
+const steps = [
+  { title: "Sense", reading: "Live level", tone: "bg-sky-100 text-sky-800", text: "Field sensors measure the water level continuously, day and night." },
+  { title: "Understand", reading: "Your thresholds", tone: "bg-mint text-brand-dark", text: "Every reading is checked against the levels you set for each field, channel or tank." },
+  { title: "Act on time", reading: "Alert", tone: "bg-amber-100 text-amber-800", text: "When a level moves out of range, AquaNex tells you, so you can irrigate, drain or refill at the right moment." },
 ];
 
 // Key capabilities from the brief, in plain language.
@@ -94,11 +93,7 @@ const applications = [
 const faqs = [
   {
     q: "What does AquaNex do?",
-    a: "AquaNex monitors water levels in your fields and brings that information to one place, so you can see every field remotely and get told when one needs attention.",
-  },
-  {
-    q: "What is Alternate Wetting and Drying (AWD)?",
-    a: "AWD is a rice water-management practice where the paddy is flooded, allowed to dry until the water drops below the soil surface, then re-flooded. Done well, it saves irrigation water and reduces methane from flooded fields.",
+    a: "AquaNex is an intelligent water management system. Smart sensors measure water levels in the field and bring that information to one place, so you can see every site remotely and get told when one needs attention.",
   },
   {
     q: "Do I need to visit the fields to check them?",
@@ -109,8 +104,8 @@ const faqs = [
     a: "It depends on your field layout and how water moves across the farm. Our team helps you plan coverage for your site.",
   },
   {
-    q: "Is it only for rice?",
-    a: "AquaNex is built with paddy in mind, and the same approach works for irrigation networks, water storage and other distributed water monitoring.",
+    q: "Where can AquaNex be used?",
+    a: "Anywhere water levels matter: farm fields, irrigation channels and canals, tanks and reservoirs, and other sites that need distributed water monitoring.",
   },
   {
     q: "Can the system grow with us?",
@@ -140,14 +135,14 @@ export default function AquaNexPage() {
           <div>
             <span className="rise inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-1.5 text-sm font-medium text-brand-dark shadow-sm">
               <span className="h-2 w-2 animate-pulse rounded-full bg-brand" />
-              Intelligent Water Monitoring &amp; Management
+              Intelligent Water Management System
             </span>
             <h1 className="rise mt-6 text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl xl:text-[3.6rem]" style={{ animationDelay: "0.1s" }}>
               Smarter water management.<br />
               <span className="text-brand">Powered by intelligence.</span>
             </h1>
             <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted" style={{ animationDelay: "0.2s" }}>
-              AquaNex is an intelligent monitoring and control solution developed by SYNTRIX. It brings field monitoring units, wireless communication and central management together, so you can see water levels across your fields and get the information you need, remotely.
+              AquaNex is an intelligent water management system developed by SYNTRIX. Smart sensors measure water levels in the field, a wireless network brings every reading to a central unit, and you see it all remotely, with alerts when a level needs attention.
             </p>
             <div className="rise mt-8 flex flex-col gap-3 sm:flex-row" style={{ animationDelay: "0.3s" }}>
               <Link href="/contact" className="group inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-white shadow-lg shadow-brand/25 transition-colors hover:bg-brand-dark">
@@ -221,7 +216,7 @@ export default function AquaNexPage() {
         </div>
       </section>
 
-      {/* Why it matters (AWD) */}
+      {/* Why it matters */}
       <section id="why" className="py-20 lg:py-28">
         <div className="mx-auto max-w-7xl px-4 sm:px-6">
           <div className="reveal grid gap-12 lg:grid-cols-2">
@@ -230,33 +225,25 @@ export default function AquaNexPage() {
               <h2 className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl">The right water, at the right time.</h2>
             </div>
             <div className="space-y-4 text-lg leading-relaxed text-muted">
-              <p>Rice is usually grown in continuously flooded fields, which uses a lot of water and releases methane.</p>
-              <p>Alternate Wetting &amp; Drying (AWD) lets fields dry out between irrigations. It saves water, but done by hand it means walking every field to check levels. AquaNex keeps watch for you.</p>
+              <p>Water is one of the most valuable resources on any farm or site. Too much is wasted; too little puts crops and operations at risk.</p>
+              <p>Checking levels by hand means walking every field, channel and tank. AquaNex measures water levels with smart field sensors and brings every reading to one place, so you know where water is needed and when.</p>
             </div>
           </div>
 
-          <div className="mt-12 grid items-center gap-10 md:grid-cols-[minmax(0,24rem)_1fr] lg:gap-14">
-            <div className="reveal overflow-hidden rounded-3xl border border-line shadow-sm">
-              <AwdGauge />
-            </div>
-            <div className="reveal">
-              <p className="text-lg text-muted">AquaNex keeps an eye on the water in every field, even when it has soaked below the surface, and tells you when it&apos;s time to irrigate.</p>
-              <ol className="mt-6 space-y-3">
-                {awdSteps.map((s, i) => (
-                  <li key={s.title} className="flex gap-4 rounded-2xl border border-line bg-white p-5">
-                    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint text-sm font-bold text-brand-dark">{i + 1}</span>
-                    <div>
-                      <p className="flex flex-wrap items-center gap-2">
-                        <span className="text-lg font-bold">{s.title}</span>
-                        <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${s.tone}`}>{s.reading}</span>
-                      </p>
-                      <p className="mt-1 text-muted">{s.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </div>
+          <ol className="mt-12 grid gap-4 md:grid-cols-3">
+            {steps.map((s, i) => (
+              <li key={s.title} className="reveal flex gap-4 rounded-2xl border border-line bg-white p-5">
+                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-mint text-sm font-bold text-brand-dark">{i + 1}</span>
+                <div>
+                  <p className="flex flex-wrap items-center gap-2">
+                    <span className="text-lg font-bold">{s.title}</span>
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${s.tone}`}>{s.reading}</span>
+                  </p>
+                  <p className="mt-1 text-muted">{s.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
 

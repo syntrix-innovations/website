@@ -240,12 +240,6 @@ body {
     from { opacity: 0.1; }
     to { opacity: 0.38; }
   }
-  .awd-wave {
-    animation: awd-wave 3s linear infinite;
-  }
-  @keyframes awd-wave {
-    to { transform: translateX(-32px); }
-  }
   .gh-drop {
     animation: gh-drop 1.4s ease-in infinite both;
   }

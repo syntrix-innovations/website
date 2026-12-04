@@ -25,11 +25,25 @@ function useThemeSync(frame: React.RefObject<HTMLIFrameElement | null>, ready: b
   }, [frame, ready]);
 }
 
+// Fade the frame in only when the 3D page reports its first complete frame ({ aquanex: "ready" }),
+// not on the iframe load event, which fires before the model and its textures are built.
+function useFrameReady(frame: React.RefObject<HTMLIFrameElement | null>) {
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    const onMsg = (e: MessageEvent) => { if (e.source === frame.current?.contentWindow && e.data?.aquanex === "ready") setReady(true); };
+    addEventListener("message", onMsg);
+    return () => removeEventListener("message", onMsg);
+  }, [frame]);
+  // ponytail: fallback if the message never arrives (old cached embed): show it after 6 s anyway
+  const onLoad = () => setTimeout(() => setReady(true), 6000);
+  return [ready, onLoad] as const;
+}
+
 // Hero: the node turns slowly and loops assemble → explode → assemble; the camera backs off as it opens. Fills its (positioned) parent.
 export function AquaNexSpin() {
   const frame = useRef<HTMLIFrameElement>(null);
   const [src, setSrc] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  const [ready, onLoad] = useFrameReady(frame);
   // eslint-disable-next-line react-hooks/set-state-in-effect -- the theme is only known in the browser
   useEffect(() => setSrc(`${SRC}?zoom=0&tilt=0&fit=0.6&dolly=1.9&floor=0&theme=${document.documentElement.dataset.theme ?? "light"}`), []);
   useThemeSync(frame, ready);
@@ -37,7 +51,7 @@ export function AquaNexSpin() {
     <div className="absolute inset-0 [mask-image:linear-gradient(to_bottom,black_78%,transparent)]">
       {!ready && <span className="absolute inset-0 m-auto h-2 w-2 animate-pulse rounded-full bg-brand" aria-hidden="true" />}
       {src && (
-        <iframe ref={frame} src={src} title="AquaNex field unit, rotating exploded 3D view" onLoad={() => setReady(true)}
+        <iframe ref={frame} src={src} title="AquaNex field unit, rotating exploded 3D view" onLoad={onLoad}
           className={`h-full w-full border-0 transition-opacity duration-700 max-lg:pointer-events-none ${ready ? "opacity-100" : "opacity-0"}`} />
       )}
     </div>
@@ -48,7 +62,7 @@ export function AquaNexExplode() {
   const section = useRef<HTMLElement>(null);
   const frame = useRef<HTMLIFrameElement>(null);
   const [src, setSrc] = useState<string | null>(null);
-  const [ready, setReady] = useState(false);
+  const [ready, onLoad] = useFrameReady(frame);
   const [p, setP] = useState(0);
   const [scrub, setScrub] = useState(false);
 
@@ -103,7 +117,7 @@ export function AquaNexExplode() {
         {/* Story */}
         <div className="lg:py-4">
           <p className="text-sm font-semibold uppercase tracking-[0.14em] text-brand-dark">Inside AquaNex</p>
-          <h2 id="inside-title" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:[@media(max-height:820px)]:text-3xl">Engineered for the paddy, down to the last seal.</h2>
+          <h2 id="inside-title" className="mt-3 text-3xl font-bold tracking-tight sm:text-4xl lg:[@media(max-height:820px)]:text-3xl">Engineered for the field, down to the last seal.</h2>
           <p className="mt-4 text-lg text-muted lg:[@media(max-height:820px)]:text-base">
             Every field unit is designed, built and tested by SYNTRIX. {scrub ? "Scroll to take one apart." : "Here's what's inside."}
           </p>
@@ -143,7 +157,7 @@ export function AquaNexExplode() {
             </div>
           )}
           {src && (
-            <iframe ref={frame} src={src} title="AquaNex field unit, exploded 3D view" onLoad={() => setReady(true)}
+            <iframe ref={frame} src={src} title="AquaNex field unit, exploded 3D view" onLoad={onLoad}
               className={`relative h-full w-full border-0 transition-opacity duration-700 [mask-image:linear-gradient(to_bottom,black_85%,transparent)] max-lg:pointer-events-none ${ready ? "opacity-100" : "opacity-0"}`} />
           )}
 

@@ -34,6 +34,8 @@ input[type=range]{flex:1;accent-color:var(--acc);height:44px}
 @media(max-width:600px){.lbl{font-size:11px;padding:2px 6px}.bar{gap:8px}button{padding:0 10px}}
 @media(prefers-reduced-motion:reduce){.lbl{transition:none}}
 </style>
+<script>/* set the theme before first paint: a colour-scheme mismatch with the host page makes the browser paint the frame opaque (black box) */
+{const t=new URLSearchParams(location.search).get('theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}</script>
 <script type="importmap">{"imports":{"three":"./vendor/three/three.module.js","three/addons/":"./vendor/three/addons/"}}</script>
 </head>
 <body>
@@ -113,7 +115,7 @@ const inkM = M('#121316', { roughness: 0.4, clearcoat: 0.4 }); cad('marksi', ink
 
 // ---- real PCBs (textures + component placement from the routed KiCad boards) ----
 const BD = JSON.parse(document.getElementById('boards').textContent);
-const texL = new THREE.TextureLoader(); const ltex = u => { const t = texL.load(u); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+const texL = new THREE.TextureLoader(); let texWait = 0; const ltex = u => { texWait++; const t = texL.load(u, () => texWait--, undefined, () => texWait--); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
 const fr4 = M('#c9b98a', { roughness: 0.7 });
 // board placement in the box (mm): X/Y map from board coords, z0 = board bottom, up = component side normal (+1 / -1)
 const PL = {
@@ -326,6 +328,7 @@ if (Q.get('export') === 'glb') {   // build tool only: bakes the loop into a glT
   new GLTFExporter().parse(root, buf => { const b = new Uint8Array(buf); let s = ''; for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode.apply(null, b.subarray(i, i + 0x8000)); window.__glb = btoa(s); },
     err => { window.__glb = 'ERR ' + err; }, { binary: true, animations: [clip], maxTextureSize: 2048 });
 }
+let sentReady = false, readyFrames = 0;
 R.setAnimationLoop(now => { const dt = Math.min(.05, (now - last) / 1000); last = now;
   if (playing) { clock += dt; manual = phase(clock); ex.value = manual; }
   apply(manual); updateWires(manual); tog.textContent = manual > .5 ? 'Assemble' : 'Explode';
@@ -333,7 +336,9 @@ R.setAnimationLoop(now => { const dt = Math.min(.05, (now - last) / 1000); last 
   leds[4].emissiveIntensity = manual > .5 ? 1.6 : 0;
   ctl.update();
   if (DOLLY !== 1) { if (!baseD) baseD = cam.position.distanceTo(ctl.target); cam.position.sub(ctl.target).setLength(baseD * (1 + (DOLLY - 1) * ease(manual))).add(ctl.target); }
-  root.updateMatrixWorld(true); placeLabels(manual); R.render(scene, cam); });
+  root.updateMatrixWorld(true); placeLabels(manual); R.render(scene, cam);
+  // tell the host page once the first complete frame (textures included) is on screen, so it can fade in
+  if (!sentReady && texWait <= 0 && ++readyFrames > 1) { sentReady = true; if (parent !== window) parent.postMessage({ aquanex: 'ready' }, '*'); } });
 }
 </script>
 </body>

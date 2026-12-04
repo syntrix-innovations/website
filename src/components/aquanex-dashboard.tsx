@@ -18,7 +18,7 @@ const FIELDS = [
   { pts: "396,292 584,306 572,372 392,372", at: [486, 340] },
   { pts: "560,152 620,124 620,372 594,372", at: [600, 250] },
 ];
-// Season water level: flood, let it dry, re-flood (AWD saw-tooth). Depth below the top of the chart: bigger = drier.
+// Season water level: rises with each irrigation, then falls. Depth below the top of the chart: bigger = drier.
 const SEASON = [8, 14, 24, 34, 44, 10, 18, 28, 38, 46, 12, 20, 30, 40, 50, 14, 24, 36, 48];
 
 function Card({ x, y, w, h, children }: { x: number; y: number; w: number; h: number; children: React.ReactNode }) {

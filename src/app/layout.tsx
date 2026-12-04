@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   keywords: [
     "SYNTRIX", "SYNTRIX Sri Lanka", "AquaNex", "GrowNex",
     "IoT Solutions Sri Lanka", "Smart Agriculture Sri Lanka", "Smart Water Monitoring Systems",
-    "Paddy Field Water Level Monitoring", "Alternate Wetting and Drying", "Greenhouse Automation Sri Lanka",
+    "Water Level Sensor", "Intelligent Water Management System", "Greenhouse Automation Sri Lanka",
     "Electronics Engineering Sri Lanka", "Embedded Systems Development", "Custom IoT Product Development",
     "Electronics Product Development", "Agricultural Automation Solutions", "ERP Software Solutions Sri Lanka",
     "Custom Software Development", "Technology Innovation Company Sri Lanka",
